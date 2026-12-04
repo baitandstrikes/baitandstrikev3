@@ -351,9 +351,9 @@ const mergeWholesalePrices = () => {
  document.querySelectorAll('[data-wholesale-sync]').forEach(row => {
  const host = row.closest('.product-detail-info'); const card = host?.querySelector('.sp-wholesale-card'); const price = row.querySelector('.price');
  if (!price || !card) return;
- const wholesale = parseMoney(card.querySelector('.sp-wholesale-new')?.textContent);
+ const wholesale = parseMoney(card.querySelector('.sp-wholesale-new, .sp-wholesale-card-price')?.textContent);
  if (!Number.isFinite(wholesale)) return;
- const retail = parseMoney(card.querySelector('.sp-wholesale-old')?.textContent);
+ const retail = parseMoney(card.querySelector('.sp-wholesale-old, .sp-wholesale-card-old')?.textContent);
  const strikeText = Number.isFinite(retail) && retail > wholesale ? wholesaleMoney(retail) : '';
  const signature = `${wholesale}|${strikeText}`;
  const current = price.querySelector('.price-current');
