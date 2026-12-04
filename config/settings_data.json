@@ -59,14 +59,16 @@
         "settings": {
           "greeting_message": "",
           "show_featured_products": true,
-          "featured_products": [],
-          "background_color": "#FFFFFF",
-          "font_color": "#000000",
+          "featured_products": [
+            "jemmy-bramastra-dc-reel-baitcasting-handle-kiri-rp044"
+          ],
+          "background_color": "#3B3333",
+          "font_color": "#00FF04",
           "agent_invert_activator_colors": true,
           "button_color": "#000000",
           "launcher_style": "button",
-          "button_icon": "chat_bubble",
-          "button_text": "chat_with_us",
+          "button_icon": "smiley_face",
+          "button_text": "need_help",
           "button_horizontal_position": "bottom_right",
           "button_vertical_position": "lowest",
           "agent_inherit_fonts": true,
