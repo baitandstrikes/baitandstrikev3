@@ -361,8 +361,10 @@
   }
 }
 
-.product-card .price:has(> .sp-wholesale-cardrow) > .price-current[data-spw-hidden="1"] > .sp-wholesale-cardrow {
-  display: none !important;
+@media (min-width: 750px) {
+  .product-card .price:has(> .sp-wholesale-cardrow) > .price-current[data-spw-hidden="1"] > .sp-wholesale-cardrow {
+    display: none !important;
+  }
 }
 
 .catalog-group__products .price {
@@ -453,5 +455,21 @@
     display: block !important;
     width: 100%;
     text-align: center;
+  }
+
+  .product-card .price:has(> .sp-wholesale-cardrow .sp-wholesale-card-price:not(:empty))
+    > .price-current[data-spw-hidden="1"] > .sp-wholesale-cardrow,
+  .product-card .price:has(> .price-current > .sp-wholesale-cardrow .sp-wholesale-card-price:not(:empty))
+    > .sp-wholesale-cardrow:not(:has(.sp-wholesale-card-price:not(:empty))) {
+    display: none !important;
+  }
+
+  .sp-wholesale-cardrow .sp-wholesale-card-price {
+    color: #d7271c !important;
+    visibility: visible !important;
+  }
+
+  .product-detail-info.wholesale-merged .price.is-wholesale > .price-current {
+    display: inline !important;
   }
 }
