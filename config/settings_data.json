@@ -64,7 +64,7 @@
           ],
           "background_color": "#3B3333",
           "font_color": "#FFFFFF",
-          "agent_invert_activator_colors": true,
+          "agent_invert_activator_colors": false,
           "button_color": "#000000",
           "launcher_style": "button",
           "button_icon": "smiley_face",
