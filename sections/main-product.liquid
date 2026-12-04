@@ -198,6 +198,19 @@
   {% assign offer_with_return_policy = '"@type":"Offer","hasMerchantReturnPolicy":{"@id":' | append: return_policy_id_json | append: '},' %}
   {% assign product_schema = product_schema | replace: offer_marker, offer_with_return_policy %}
 {% endif %}
+{% comment %}
+  Keep the operational SKU unchanged in Shopify. Google rejects whitespace in
+  structured-data SKUs, so publish a deterministic ASCII alias in JSON-LD only.
+{% endcomment %}
+{% for schema_variant in product.variants %}
+  {% assign raw_schema_sku = schema_variant.sku | default: '' %}
+  {% if raw_schema_sku != blank %}
+    {% assign google_schema_sku = raw_schema_sku | replace: ' ', '_' | replace: '||', '_' | replace: '#', '_' | replace: '【', '' | replace: '】', '' %}
+    {% capture raw_sku_property %}"sku":{{ raw_schema_sku | json }}{% endcapture %}
+    {% capture google_sku_property %}"sku":{{ google_schema_sku | json }}{% endcapture %}
+    {% assign product_schema = product_schema | replace: raw_sku_property, google_sku_property %}
+  {% endif %}
+{% endfor %}
 <script type="application/ld+json">{{ product_schema }}</script>
 
 {% style %}
