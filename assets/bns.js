@@ -349,7 +349,7 @@ const showMergedPrice = (el) => {
 };
 const mergeWholesalePrices = () => {
  document.querySelectorAll('[data-wholesale-sync]').forEach(row => {
- const host = row.closest('.product-detail-info'); const card = host?.querySelector('.sp-wholesale-card'); const price = row.querySelector('.price');
+ const host = row.closest('.product-detail-info'); const card = host?.querySelector('.sp-wholesale-cardrow, .sp-wholesale-card'); const price = row.querySelector('.price');
  if (!price || !card) return;
  const wholesale = parseMoney(card.querySelector('.sp-wholesale-new, .sp-wholesale-card-price')?.textContent);
  if (!Number.isFinite(wholesale)) return;
