@@ -481,6 +481,8 @@
 @media(min-width:750px){#mp-rfq-widget-root .mprfq-show-desktop{bottom:100px!important}}
 /* Move quotation launcher away from the Shopify Inbox panel while it is open. */
 @media(min-width:750px){body:has(shopify-chat[open]) #mp-rfq-widget-root .mprfq-show-desktop{left:24px!important;right:auto!important;bottom:20px!important}}
+@media(max-width:749px){shopify-chat::part(activator){transform:translateY(-72px)!important}}
+
 
 .mobile-cart-toast {
   position: fixed;
