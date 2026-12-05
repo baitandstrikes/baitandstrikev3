@@ -162,6 +162,19 @@ const changeVariant = async (select) => {
  const replacement = parseHTML(await response.text()).querySelector('[data-product-root]');
  if (!replacement) throw new Error(config.error);
  if (controller.signal.aborted) return;
+ // Preserve SP Request a Quote's initialized app block while Shopify re-renders
+ // the product section. The app's storefront listener is bound to this DOM node.
+ const quoteButton = root.querySelector('.mprfq-add-to-quote-button-pdp');
+ const quoteWrapper = quoteButton?.closest('.product-app-blocks');
+ if (quoteWrapper && root.dataset.productUrl === replacement.dataset.productUrl) {
+  const matchingQuoteWrapper = [...replacement.querySelectorAll('.product-app-blocks')]
+   .find(wrapper => wrapper.id === quoteWrapper.id || wrapper.dataset.shopifyEditorBlock === quoteWrapper.dataset.shopifyEditorBlock);
+  if (matchingQuoteWrapper) matchingQuoteWrapper.replaceWith(quoteWrapper);
+  else {
+   const productBuy = replacement.querySelector('.product-buy-target') || replacement.querySelector('[data-product-form]');
+   if (productBuy) productBuy.before(quoteWrapper);
+  }
+ }
  const input = replacement.querySelector('[name=quantity]');
  if (input) { const min = Number(input.min || 1), step = Number(input.step || 1), max = Number(input.max || Infinity); input.value = Math.min(max, Math.max(min, min + Math.round((quantity - min) / step) * step)); }
  root.replaceWith(replacement);
