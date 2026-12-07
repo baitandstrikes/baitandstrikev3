@@ -1,5 +1,10 @@
 {% assign shopee_review_product = false %}
+{% assign bns_review_product = false %}
 {% case product.handle %}
+  {% when 'softlure-ajing-ultralight-casting-3-5cm-0-3g-softlure-ajing-killer-10pcs-pack-weihai-jianxin' %}
+    {% assign bns_review_product = true %}
+    {% assign shopee_review_average = '5.0' %}
+    {% assign shopee_review_count = 1 %}
   {% when 'ecooda-joran-tai-raba-boar-jp120' %}
     {% assign shopee_review_product = true %}
     {% assign shopee_review_average = '5.0' %}
@@ -17,11 +22,11 @@
     {% capture shopee_source_url %}https://shopee.co.id/Ecooda-Jigging-Bottom-Over-Head-Rod-JP130-i.898941158.29127947683{% endcapture %}
 {% endcase %}
 
-{% if shopee_review_product %}
+{% if shopee_review_product or bns_review_product %}
   <section class="section wrap shopee-product-reviews" aria-labelledby="ShopeeReviews-{{ section.id }}">
     <div class="shopee-product-reviews__heading">
       <div>
-        <p class="shopee-product-reviews__eyebrow">Bersumber dari Shopee</p>
+        <p class="shopee-product-reviews__eyebrow">{% if bns_review_product %}Ulasan pelanggan BAIT&amp;STRIKE{% else %}Bersumber dari Shopee{% endif %}</p>
         <h2 id="ShopeeReviews-{{ section.id }}">Ulasan pembeli</h2>
       </div>
       <div class="shopee-product-reviews__score" aria-label="Rating {{ shopee_review_average }} dari 5 berdasarkan {{ shopee_review_count }} penilaian">
@@ -31,6 +36,15 @@
     </div>
 
     {% case product.handle %}
+      {% when 'softlure-ajing-ultralight-casting-3-5cm-0-3g-softlure-ajing-killer-10pcs-pack-weihai-jianxin' %}
+        <article class="shopee-product-reviews__card">
+          <div class="shopee-product-reviews__meta">
+            <span class="shopee-product-reviews__stars" aria-label="5 dari 5 bintang">★★★★★</span>
+            <strong>Ihsan Mohammad</strong>
+            <span>Ulasan pelanggan Bait &amp; Strike</span>
+          </div>
+          <p>barang original , pesanan sesuai dengan gambar , pengiriman cepat . terimakasih nanti kalau sudah habis pesan lagi kak</p>
+        </article>
       {% when 'ecooda-joran-tai-raba-boar-jp120' %}
         <article class="shopee-product-reviews__card">
           <div class="shopee-product-reviews__meta">
@@ -68,8 +82,12 @@
         </article>
     {% endcase %}
 
-    <a class="shopee-product-reviews__source" href="{{ shopee_source_url | strip | escape }}" target="_blank" rel="noopener noreferrer">Lihat ulasan dan rating di Shopee ↗</a>
-    <p class="shopee-product-reviews__note">Ringkasan ulasan ditulis ulang agar lebih ringkas. Rating, nama publik, varian, dan tanggal mengikuti halaman Shopee yang ditautkan. Ulasan ini berasal dari Shopee, bukan ulasan yang dikirim melalui toko ini.</p>
+    {% unless bns_review_product %}
+      <a class="shopee-product-reviews__source" href="{{ shopee_source_url | strip | escape }}" target="_blank" rel="noopener noreferrer">Lihat ulasan dan rating di Shopee ↗</a>
+      <p class="shopee-product-reviews__note">Ringkasan ulasan ditulis ulang agar lebih ringkas. Rating, nama publik, varian, dan tanggal mengikuti halaman Shopee yang ditautkan. Ulasan ini berasal dari Shopee, bukan ulasan yang dikirim melalui toko ini.</p>
+    {% else %}
+      <p class="shopee-product-reviews__note">Ulasan ini dikirim pelanggan melalui formulir ulasan produk Bait &amp; Strike.</p>
+    {% endunless %}
   </section>
 
   <style>
