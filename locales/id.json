@@ -8,6 +8,11 @@
  * ------------------------------------------------------------
  */
 {
+  "customer_access": {
+    "orders": "Akun & pesanan",
+    "dialog_intro": "Masuk ke akun pelanggan atau ajukan kemitraan wholesale.",
+    "login_button": "Masuk ke akun"
+  },
   "general": {
     "skip": "Lewati ke konten",
     "menu": "Menu",
