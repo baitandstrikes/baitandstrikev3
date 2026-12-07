@@ -33,6 +33,17 @@
         <li><a href="{{ routes.collections_url }}/hook">Hook</a></li>
       </ul>
     </div>
+    {% if section.settings.app_install_url != blank or request.design_mode %}
+      <div class="footer-app">
+        <h3>Unduh &amp; Pasang Aplikasi</h3>
+        <p>Belanja perlengkapan pancing lebih mudah lewat aplikasi BAITANDSTRIKE.</p>
+        {% if section.settings.app_install_url != blank %}
+          <a class="footer-app__link" href="{{ section.settings.app_install_url | escape }}">Panduan pemasangan <span aria-hidden="true">›</span></a>
+        {% else %}
+          <p>Isi tautan panduan pemasangan di pengaturan footer untuk menampilkan blok ini.</p>
+        {% endif %}
+      </div>
+    {% endif %}
   </div>
 </footer>
 {% stylesheet %}
@@ -49,6 +60,10 @@ body.page-index.catalog-refresh .footer-grid--pdf{width:calc(100% - 48px);max-wi
 .footer-grid--pdf .footer-menu{display:grid;gap:6px;margin:0;padding:0;list-style:none}
 .footer-grid--pdf .footer-menu a{color:#60666b}
 .footer-grid--pdf .footer-menu a:hover,.footer-showroom a:hover{color:#1269a0}
+.footer-app{grid-column:1/-1;padding:20px 24px;background:#092d56;color:#fff;border-radius:8px}
+.footer-grid--pdf .footer-app h3{color:inherit}
+.footer-grid--pdf .footer-app__link{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:6px 16px;border:1px solid currentColor;border-radius:24px;color:inherit;font-weight:700}
+.footer-app__link:hover,.footer-app__link:focus-visible{text-decoration:underline}
 @media(max-width:900px){.footer-grid--pdf{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
 @media(max-width:550px){.site-footer--pdf{padding:30px 0}.footer-grid--pdf{grid-template-columns:1fr;gap:24px}.footer-grid--pdf .brand img{max-width:260px}}
 {% endstylesheet %}
@@ -58,7 +73,8 @@ body.page-index.catalog-refresh .footer-grid--pdf{width:calc(100% - 48px);max-wi
   "settings": [
     {"type":"text","id":"tagline","label":"Teks brand","default":"#TumbuhBersamaBNSStore"},
     {"type":"textarea","id":"showroom_address","label":"Alamat showroom","default":"Jl. Makaliwe Raya No.36, RT.2/RW.5, Grogol, Kec. Grogol Petamburan, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11450"},
-    {"type":"text","id":"email","label":"Email","default":"baitandstrike@gmail.com"}
+    {"type":"text","id":"email","label":"Email","default":"baitandstrike@gmail.com"},
+    {"type":"url","id":"app_install_url","label":"Tautan panduan pemasangan aplikasi"}
   ]
 }
 {% endschema %}
