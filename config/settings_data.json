@@ -26,6 +26,33 @@
     },
     "content_for_index": [],
     "blocks": {
+      "13759667579245410970": {
+        "type": "shopify://apps/bmt-b2b-wholesale/blocks/app-embed/f476de00-6707-40af-8cee-f53b60634fe3",
+        "disabled": true,
+        "settings": {
+          "enable_modification": true
+        }
+      },
+      "17665554943434036198": {
+        "type": "shopify://apps/sp-wholesale-pricing/blocks/sp-wholesale/019f2606-c33b-70a0-be01-aa83daf3ee37",
+        "disabled": false,
+        "settings": {}
+      },
+      "10145915593124433170": {
+        "type": "shopify://apps/sp-request-a-quote-rfq/blocks/mp-request-for-quote-embed/019a3441-fea6-7e7b-ada9-3c4f6e8c5569",
+        "disabled": false,
+        "settings": {}
+      },
+      "5170337520657561664": {
+        "type": "shopify://apps/checkout-suite/blocks/terms-box-embed/01a0ec0f-ec92-7f33-b222-4b42a8284766",
+        "disabled": true,
+        "settings": {}
+      },
+      "17370552890237093914": {
+        "type": "shopify://apps/b2b-signup-company/blocks/app-embed/019d4d47-ad3a-7055-b7c4-6b27d99ef86a",
+        "disabled": false,
+        "settings": {}
+      },
       "15683396631634586217": {
         "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
         "disabled": false,
@@ -50,33 +77,6 @@
           "agent_activator_font_size": 17,
           "agent_border_radius": 16
         }
-      },
-      "13759667579245410970": {
-        "type": "shopify://apps/bmt-b2b-wholesale/blocks/app-embed/f476de00-6707-40af-8cee-f53b60634fe3",
-        "disabled": false,
-        "settings": {
-          "enable_modification": true
-        }
-      },
-      "17665554943434036198": {
-        "type": "shopify://apps/sp-wholesale-pricing/blocks/sp-wholesale/019f2606-c33b-70a0-be01-aa83daf3ee37",
-        "disabled": false,
-        "settings": {}
-      },
-      "10145915593124433170": {
-        "type": "shopify://apps/sp-request-a-quote-rfq/blocks/mp-request-for-quote-embed/019a3441-fea6-7e7b-ada9-3c4f6e8c5569",
-        "disabled": false,
-        "settings": {}
-      },
-      "17370552890237093914": {
-        "type": "shopify://apps/b2b-signup-company/blocks/app-embed/019d4d47-ad3a-7055-b7c4-6b27d99ef86a",
-        "disabled": true,
-        "settings": {}
-      },
-      "5170337520657561664": {
-        "type": "shopify://apps/checkout-suite/blocks/terms-box-embed/01a0ec0f-ec92-7f33-b222-4b42a8284766",
-        "disabled": true,
-        "settings": {}
       }
     }
   }

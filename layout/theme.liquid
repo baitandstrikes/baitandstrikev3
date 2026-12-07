@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="{{ request.locale.iso_code }}">
 <head>
+<link rel="manifest" href="{{ 'bns-web-app.json' | asset_url }}" crossorigin="anonymous">
+<link rel="apple-touch-icon" sizes="180x180" href="https://cdn.shopify.com/s/files/1/0838/8824/2905/files/bns-app-logo-512.png?v=1795592535&amp;width=180">
+ <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWH8K9ZD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="{{ settings.color_accent }}">
 <title>{{ page_title }}{% unless page_title contains shop.name %} — {{ shop.name }}{% endunless %}</title>
 {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
@@ -15,6 +24,10 @@
   "url": {{ shop.secure_url | json }},
   "hasMerchantReturnPolicy": {
     "@type": "MerchantReturnPolicy",
+    "@id": {{ shop.secure_url | append: "#return-policy" | json }},
+    "applicableCountry": "ID",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+    "merchantReturnDays": 3,
     "merchantReturnLink": {{ shop.secure_url | append: shop.refund_policy.url | json }}
   }
 }
@@ -24,12 +37,6 @@
 <meta property="og:title" content="{{ page_title | escape }}"><meta property="og:url" content="{{ canonical_url }}"><meta property="og:site_name" content="{{ shop.name | escape }}"><meta property="og:description" content="{{ page_description | default: shop.description | escape }}"><meta property="og:type" content="{% if request.page_type == 'product' %}product{% else %}website{% endif %}">
 {% if page_image %}<meta property="og:image" content="https:{{ page_image | image_url: width: 1200 }}">{% endif %}
 {{ content_for_header }}
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWH8K9ZD"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag("js", new Date());
-</script>
 {% style %}
 {{ settings.body_font | font_face: font_display: 'swap' }}
 {{ settings.heading_font | font_face: font_display: 'swap' }}
@@ -40,7 +47,7 @@
 {{ 'fishing-filters-mobile.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'bns.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'recently-viewed.js' | asset_url }}" defer="defer"></script>
-<script type="application/json" id="bns-config">{"bulkEmpty":{{ 'b2b.empty' | t | json }},"bulkInvalid":{{ 'b2b.invalid' | t | json }},"predictive":{{ routes.predictive_search_url | json }},"root":{{ routes.root_url | json }},"cart":{{ routes.cart_url | json }},"add":{{ routes.cart_add_url | append: '.js' | json }},"change":{{ routes.cart_change_url | append: '.js' | json }},"error":{{ 'general.error' | t | json }},"loading":{{ 'general.loading' | t | json }},"added":{{ 'cart.added' | t | json }},"copied":{{ 'general.copied' | t | json }},"deleteConfirm":{{ 'customer.delete_confirm' | t | json }},{% capture bns_money_sample %}{% render 'money-without-cents', amount: 123456700 %}{% endcapture %}"money":{{ bns_money_sample | json }}}</script>
+<script type="application/json" id="bns-config">{"bulkEmpty":{{ 'b2b.empty' | t | json }},"bulkInvalid":{{ 'b2b.invalid' | t | json }},"predictive":{{ routes.predictive_search_url | json }},"root":{{ routes.root_url | json }},"cart":{{ routes.cart_url | json }},"add":{{ routes.cart_add_url | append: '.js' | json }},"change":{{ routes.cart_change_url | append: '.js' | json }},"error":{{ 'general.error' | t | json }},"loading":{{ 'general.loading' | t | json }},"added":{{ 'cart.added' | t | json }},"viewCart":{% if request.locale.iso_code == 'id' %}"Lihat keranjang"{% else %}"View cart"{% endif %},"copied":{{ 'general.copied' | t | json }},"deleteConfirm":{{ 'customer.delete_confirm' | t | json }},{% capture bns_money_sample %}{% render 'money-without-cents', amount: 123456700 %}{% endcapture %}"money":{{ bns_money_sample | json }}}</script>
 <script src="{{ 'discovery.js' | asset_url }}" defer></script>
 <script src="{{ 'bulk-order.js' | asset_url }}" defer></script>
 <script type="application/json" id="fishing-discovery-labels">{"grid_view":{{ 'discovery.grid_view' | t | json }},"one_column":{{ 'discovery.one_column' | t | json }},"two_columns":{{ 'discovery.two_columns' | t | json }},"filter":{{ 'discovery.filter' | t | json }},"close":{{ 'discovery.close' | t | json }},"show_results":{{ 'discovery.show_results' | t | json }},"remove_filter":{{ 'discovery.remove_filter' | t | json }},"active_filters":{{ 'discovery.active_filters' | t | json }},"specifications":{{ 'discovery.specifications' | t | json }},"other_options":{{ 'discovery.other_options' | t | json }},"action":{{ 'tools.action' | t | json }},"line_weight":{{ 'tools.line_weight' | t | json }},"pe":{{ 'tools.pe' | t | json }},"ratio":{{ 'tools.ratio' | t | json }},"drag":{{ 'tools.drag' | t | json }},"diameter":{{ 'tools.diameter' | t | json }},"size":{{ 'tools.size' | t | json }},"length":{{ 'discovery.length' | t | json }},"weight":{{ 'discovery.weight' | t | json }},"brand":{{ 'discovery.brand' | t | json }},"hint":{{ 'discovery.filter_hint' | t | json }},"loading":{{ 'discovery.loading' | t | json }},"error":{{ 'discovery.load_error' | t | json }},"all":{{ 'discovery.all' | t | json }},"reset":{{ 'discovery.reset' | t | json }},"results":{{ 'discovery.results' | t: count: 'COUNT' | json }},"empty":{{ 'discovery.empty' | t | json }},"previous":{{ 'discovery.previous' | t | json }},"next":{{ 'discovery.next' | t | json }}}</script>
@@ -50,6 +57,7 @@
 {{ 'listing-colors.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'shopping-tools.js' | asset_url }}" defer></script>
 {{ 'catalog-refresh.css' | asset_url | stylesheet_tag }}
+
 <style>
   .mobile-bottom-nav{display:none}
   @media(max-width:749px){
@@ -59,6 +67,7 @@
     .mobile-bottom-nav__link svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
     .mobile-bottom-nav__link[aria-current=page]{color:var(--accent,#123b65);font-weight:600}
     .mobile-bottom-nav__link:focus-visible{outline:2px solid var(--accent,#123b65);outline-offset:-2px;border-radius:6px}
+    .whatsapp-float{bottom:calc(122px + env(safe-area-inset-bottom))!important}
     #mp-rfq-widget-root .mprfq-show-mobile{bottom:calc(96px + env(safe-area-inset-bottom))!important}
   }
 </style>
@@ -73,6 +82,22 @@
 <dialog id="QuickView" class="quick-dialog" aria-label="{{ 'product.quick_view' | t }}"><button class="icon-button dialog-close" data-close-dialog aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button><div data-quick-content></div></dialog>
 <dialog id="ImageZoom" class="zoom-dialog" aria-label="{{ 'general.zoom' | t }}"><button class="icon-button dialog-close" data-close-dialog aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button><img width="1800" height="1800" alt="" data-zoom-image></dialog>
 <div id="BnsStatus" class="toast" role="status" aria-live="polite"></div>
+{% if request.page_type == 'page' and page.handle == 'terima-kasih-whatsapp' %}
+  <script>
+    (() => {
+      const continueLink = document.getElementById('bns-whatsapp-continue');
+      if (!continueLink) return;
+      continueLink.href = 'https://wa.me/6287795361519';
+
+      const redirect = window.setTimeout(() => {
+        window.location.replace(continueLink.href);
+      }, 3000);
+      continueLink.addEventListener('click', () => window.clearTimeout(redirect), { once: true });
+    })();
+  </script>
+{% else %}
+{% endif %}
+
 <nav class="mobile-bottom-nav" aria-label="Navigasi utama">
   <a class="mobile-bottom-nav__link" href="{{ routes.root_url }}"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span>
