@@ -287,11 +287,26 @@
         "limit": 4
       }
     },
+    "coming_soon": {
+      "type": "countdown-promo",
+      "disabled": true,
+      "settings": {
+        "title": "Segera Hadir",
+        "end": "",
+        "label": "Jelajahi koleksi",
+        "link": ""
+      }
+    },
     "new_arrivals": {
       "type": "featured-collection",
       "settings": {
         "collection": "new-arrival",
-        "featured_products": [],
+        "featured_products": [
+          "jemmy-bramastra-dc-reel-baitcasting-handle-kiri-rp044",
+          "jemmy-galaxis-joran-galatama-fuji-8-17lb-1-80m-jp176",
+          "jemmy-joran-solver-jp046",
+          "reel-spinning-orca-s2-power-handle-rp038"
+        ],
         "product_handles": "",
         "eyebrow": "PRODUK PILIHAN BNS",
         "title": "New Arrival",
@@ -490,9 +505,9 @@
         "benefit6"
       ],
       "settings": {
-        "eyebrow": "KENAPA BAIT&STRIKE",
+        "eyebrow": "",
         "title": "Why Choose Us",
-        "intro": "<p>Kami membantu pemancing menemukan perlengkapan yang tepat, dengan informasi produk yang jelas dan pilihan untuk kebutuhan personal maupun bisnis.</p>"
+        "intro": ""
       }
     },
     "technique_collections": {
@@ -574,7 +589,7 @@
         "title": "SIAP JADI MITRA?",
         "text": "<p>Dapatkan produk berkualitas dengan harga kompetitif dan pendampingan bisnis untuk untuk membantu toko pancing Anda tumbuh bersama BNS Store.</p>",
         "button_label": "KONSULTASI GRATIS",
-        "link": "https://wa.me/6281312202698?text=Halo%2C%20saya%20ingin%20konsultasi%20menjadi%20mitra%20BNS%20Store",
+        "link": "https://wa.me/6287795361519?text=Halo%2C%20saya%20ingin%20konsultasi%20menjadi%20mitra%20BNS%20Store",
         "asset": "bns-store-hero.jpg",
         "background": "#123f5f",
         "foreground": "#ffffff"
@@ -947,12 +962,6 @@
         "end": "2026-11-13T23:59:00+07:00",
         "label": "Jelajahi koleksi",
         "link": ""
-      }
-    },
-    "coming_soon": {
-      "type": "countdown-promo",
-      "settings": {
-        "title": "Segera Hadir"
       }
     },
     "brands": {
