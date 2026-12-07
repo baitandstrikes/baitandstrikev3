@@ -468,11 +468,11 @@
     color: #d7271c !important;
     visibility: visible !important;
   }
-}
 
-/* Keep the variant price visible while the app has no replacement. */
-.product-detail-info:not(:has(.sp-wholesale-new:not(:empty)))
-  [data-wholesale-sync] .price > .price-current[data-spw-hidden="1"]:not(:has(.sp-wholesale-cardrow)),
-.product-detail-info.wholesale-merged .price.is-wholesale > .price-current {
-  display: inline !important;
+  /* Keep the variant price visible while the app has no replacement. */
+  .product-detail-info:not(:has(.sp-wholesale-new:not(:empty)))
+    [data-wholesale-sync] .price > .price-current[data-spw-hidden="1"]:not(:has(.sp-wholesale-cardrow)),
+  .product-detail-info.wholesale-merged .price.is-wholesale > .price-current {
+    display: inline !important;
+  }
 }

@@ -9,17 +9,10 @@
  */
 {
   "sections": {
-    "quotation": {
-      "type": "quotation-request",
-      "settings": {
-        "heading": "Online Quotation",
-        "intro": "Review produk dan jumlah, lalu kirim permintaan penawaran kepada tim kami.",
-        "endpoint": "",
-        "turnstile_site_key": ""
-      }
+    "sp_quote_guide": {
+      "type": "sp-quote-guide",
+      "settings": {}
     }
   },
-  "order": [
-    "quotation"
-  ]
+  "order": ["sp_quote_guide"]
 }

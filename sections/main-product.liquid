@@ -9,13 +9,20 @@
   <header class="product-detail-heading">
     <div>
       <h1>{{ product.title | escape }}</h1>
-      <a class="product-buy-jump text-link" href="#ProductBuy-{{ section.id }}">Pilih varian / beli</a>
       <p>#Grup produk {{ product.id }}</p>
     </div>
     <button class="text-link" type="button" data-share="{{ shop.url }}{{ product.url }}">Bagikan ↗</button>
   </header>
 
   <div class="product-layout product-detail-layout">
+  {% assign product_reviews = product.metafields.custom.product_reviews.value %}
+  {% if product_reviews != blank %}
+    {% assign review_count = product_reviews.size %}
+    {% assign total_rating = 0 %}
+    {% for review in product_reviews %}{% assign total_rating = total_rating | plus: review.rating %}{% endfor %}
+    {% assign average_rating = total_rating | times: 1.0 | divided_by: review_count | round: 1 %}
+    <a class="product-rating-summary" style="display:flex;align-items:center;gap:8px;margin:14px 0;color:#153e5d;text-decoration:none;font-size:14px" href="#product-reviews-reviews" aria-label="Rating {{ average_rating }} dari 5, {{ review_count }} ulasan"><span class="product-rating-stars" style="color:#e3a900;letter-spacing:2px;white-space:nowrap" aria-hidden="true">★★★★★</span><strong>{{ average_rating }}</strong><span>{{ review_count }} ulasan</span></a>
+  {% endif %}
     <div class="product-gallery">
       <div class="gallery-main" data-gallery-main>
         {% assign selected_media = v.featured_media | default: product.featured_media %}
@@ -44,25 +51,13 @@
       <div class="product-detail-summary">
         {% if section.settings.show_vendor and product.vendor != blank %}<div class="product-detail-row"><span>Merek</span><strong><a href="{{ routes.search_url }}?q={{ product.vendor | url_encode }}">{{ product.vendor | escape }}</a></strong></div>{% endif %}
         <div class="product-detail-row product-detail-price"{% if customer %} data-wholesale-sync{% endif %}><span>Harga</span>{% if v != blank %}{% render 'price', product: product, variant: v %}{% else %}<p class="price">{{ 'product.unavailable' | t }}</p>{% endif %}</div>
-        <div class="product-detail-row"><span>Ketersediaan</span><strong class="product-detail-stock{% unless v.available %} is-sold-out{% endunless %}">{% if v.available %}{% if v.inventory_management != blank %}Stok: {{ v.inventory_quantity | at_least: 0 }}{% else %}Ready Stock{% endif %}{% else %}Stok Habis{% endif %}</strong></div>
+        <div class="product-detail-row"><span>Ketersediaan</span><strong class="product-detail-stock{% unless v.available %} is-sold-out{% endunless %}">{% if v.available %}Ready Stock{% else %}Stok Habis{% endif %}</strong></div>
         <div class="product-detail-row"><span>SKU</span><strong class="product-sku">{% if v.sku != blank %}{{ v.sku | escape }}{% else %}-{% endif %}</strong></div>
       </div>
 
-      {% if product.variants.size > 1 %}
-        <details class="product-stock-breakdown">
-          <summary>Lihat stok tiap varian</summary>
-          <ul>
-            {% for stock_variant in product.variants %}
-              <li><span>{{ stock_variant.title | escape }}</span><strong>{% if stock_variant.inventory_management != blank %}Stok: {{ stock_variant.inventory_quantity | at_least: 0 }}{% elsif stock_variant.available %}Ready Stock{% else %}Stok Habis{% endif %}</strong></li>
-            {% endfor %}
-          </ul>
-        </details>
-      {% endif %}
       {% if section.settings.bulk_order %}{% render 'bulk-order', product: product, section_id: section.id %}{% endif %}
       {% for block in section.blocks %}{% if block.type == '@app' %}<div class="product-app-blocks" {{ block.shopify_attributes }}>{% render block %}</div>{% endif %}{% endfor %}
-      <div id="ProductBuy-{{ section.id }}" class="product-buy-target" tabindex="-1">
-        {% render 'product-form', product: product, section_id: section.id %}
-      </div>
+      {% render 'product-form', product: product, section_id: section.id %}
 
       <div class="product-detail-assurance">
         <div><strong>Produk resmi BAIT&amp;STRIKE</strong><span>Produk terpilih dengan informasi yang jelas.</span></div>
@@ -97,131 +92,22 @@
     {% endfor %}
   </div>
 </section>
-{% assign published_reviews = product.metafields.custom.bns_reviews.value %}
-{% assign review_count = 0 %}
-{% assign rating_total = 0 %}
-{% capture review_cards %}
-  {% for entry in published_reviews %}
-    {% assign rating = entry.rating.value %}
-    {% if rating == blank or rating < 1 or rating > 5 or entry.reviewer.value == blank or entry.body.value == blank %}{% continue %}{% endif %}
-    {% assign review_count = review_count | plus: 1 %}
-    {% assign rating_total = rating_total | plus: rating %}
-    <li>
-      <strong>{{ entry.reviewer.value | escape }}</strong>
-      <span aria-label="{{ rating }} dari 5 bintang"> · {{ rating }}/5</span>
-      <p>{{ entry.body.value | escape | newline_to_br }}</p>
-    </li>
-  {% endfor %}
-{% endcapture %}
-{% if review_count > 0 %}
-  {% assign average_rating = rating_total | times: 1.0 | divided_by: review_count | round: 2 %}
-{% endif %}
-
-<section class="section wrap bns-product-reviews" aria-labelledby="ProductReviews-{{ section.id }}">
-  <h2 id="ProductReviews-{{ section.id }}">Ulasan produk</h2>
-  {% if review_count > 0 %}
-    <p><strong>{{ average_rating }}/5</strong> dari {{ review_count }} ulasan</p>
-    <ul class="bns-product-reviews__list">{{ review_cards }}</ul>
-  {% else %}
-    <p>Belum ada ulasan untuk produk ini.</p>
-  {% endif %}
-
-  {% assign review_form_id = 'ProductReviewForm-' | append: section.id %}
-  {% form 'contact', id: review_form_id, class: 'bns-product-reviews__form' %}
-    <h3>Tulis ulasan</h3>
-    {% if form.posted_successfully? %}
-      <p role="status">Terima kasih! Ulasanmu sudah diterima dan akan diperiksa sebelum ditampilkan.</p>
-    {% else %}
-      {{ form.errors | default_errors }}
-      <input type="hidden" name="contact[Jenis kiriman]" value="Ulasan produk">
-      <input type="hidden" name="contact[Produk]" value="{{ product.title | escape }}">
-      <input type="hidden" name="contact[ID produk]" value="{{ product.id }}">
-      <input type="hidden" name="contact[URL produk]" value="{{ shop.url }}{{ product.url }}">
-      <label for="{{ review_form_id }}-name">Nama tampilan</label>
-      <input id="{{ review_form_id }}-name" name="contact[name]" type="text" autocomplete="name" maxlength="80" required>
-      <label for="{{ review_form_id }}-email">Email</label>
-      <input id="{{ review_form_id }}-email" name="contact[email]" type="email" autocomplete="email" required aria-describedby="{{ review_form_id }}-privacy">
-      <small id="{{ review_form_id }}-privacy">Email digunakan untuk moderasi dan tidak ditampilkan.</small>
-      <label for="{{ review_form_id }}-rating">Rating</label>
-      <select id="{{ review_form_id }}-rating" name="contact[Rating]" required>
-        <option value="" selected disabled>Pilih rating</option>
-        {% for stars in (1..5) %}
-          <option value="{{ stars }}">{{ stars }} dari 5 bintang</option>
-        {% endfor %}
-      </select>
-      <label for="{{ review_form_id }}-body">Ulasanmu</label>
-      <textarea id="{{ review_form_id }}-body" name="contact[body]" rows="4" maxlength="1500" required></textarea>
-      <button class="button" type="submit">Kirim ulasan</button>
-    {% endif %}
-  {% endform %}
-</section>
-
-{% assign product_schema = product | structured_data | strip %}
-{% if review_count > 0 %}
-  {% capture review_properties %}
-    {% unless product_schema contains '"aggregateRating"' %}
-      "aggregateRating": {"@type":"AggregateRating","ratingValue":{{ average_rating | json }},"reviewCount":{{ review_count | json }},"bestRating":5,"worstRating":1},
-    {% endunless %}
-    {% unless product_schema contains '"review"' %}
-      "review": [
-        {% assign emitted_reviews = 0 %}
-        {% for entry in published_reviews %}
-          {% assign rating = entry.rating.value %}
-          {% if rating == blank or rating < 1 or rating > 5 or entry.reviewer.value == blank or entry.body.value == blank %}{% continue %}{% endif %}
-          {% if emitted_reviews > 0 %},{% endif %}
-          {"@type":"Review","author":{"@type":"Person","name":{{ entry.reviewer.value | json | replace: '<', '\u003c' }}},"reviewRating":{"@type":"Rating","ratingValue":{{ rating | json }},"bestRating":5,"worstRating":1},"reviewBody":{{ entry.body.value | json | replace: '<', '\u003c' }}}
-          {% assign emitted_reviews = emitted_reviews | plus: 1 %}
-        {% endfor %}
-      ],
-    {% endunless %}
-  {% endcapture %}
-  {% assign schema_start = product_schema | slice: 0 %}
-  {% if schema_start == '{' %}
-    {% assign product_schema = product_schema | remove_first: '{' | prepend: review_properties | prepend: '{' %}
-  {% endif %}
-{% endif %}
-{% assign product_schema_description = product.description | strip_html | strip | default: product.seo.description | default: product.title | truncate: 500 %}
-{% assign product_schema_description_json = product_schema_description | json %}
-{% if product_schema contains '"@type":"ProductGroup"' %}
-  {% assign product_group_marker = '"@type":"ProductGroup",' %}
-  {% assign product_group_with_description = '"@type":"ProductGroup","description":' | append: product_schema_description_json | append: ',' %}
-  {% unless product_schema contains '"description":' %}
-    {% assign product_schema = product_schema | replace: product_group_marker, product_group_with_description %}
-  {% endunless %}
-  {% assign variant_product_marker = '"@type":"Product",' %}
-  {% assign variant_product_with_description = '"@type":"Product","description":' | append: product_schema_description_json | append: ',' %}
-  {% assign product_schema = product_schema | replace: variant_product_marker, variant_product_with_description %}
-{% endif %}
-{% if shop.refund_policy != blank %}
-  {% assign return_policy_id_json = shop.secure_url | append: "#return-policy" | json %}
-  {% assign offer_marker = '"@type":"Offer",' %}
-  {% assign offer_with_return_policy = '"@type":"Offer","hasMerchantReturnPolicy":{"@id":' | append: return_policy_id_json | append: '},' %}
-  {% assign product_schema = product_schema | replace: offer_marker, offer_with_return_policy %}
-{% endif %}
-{% comment %}
-  Keep the operational SKU unchanged in Shopify. Google rejects whitespace in
-  structured-data SKUs, so publish a deterministic ASCII alias in JSON-LD only.
-{% endcomment %}
-{% for schema_variant in product.variants %}
-  {% assign raw_schema_sku = schema_variant.sku | default: '' %}
-  {% if raw_schema_sku != blank %}
-    {% assign google_schema_sku = raw_schema_sku | replace: ' ', '_' | replace: '||', '_' | replace: '#', '_' | replace: '【', '' | replace: '】', '' %}
-    {% capture raw_sku_property %}"sku":{{ raw_schema_sku | json }}{% endcapture %}
-    {% capture google_sku_property %}"sku":{{ google_schema_sku | json }}{% endcapture %}
-    {% assign product_schema = product_schema | replace: raw_sku_property, google_sku_property %}
-  {% endif %}
-{% endfor %}
-<script type="application/ld+json">{{ product_schema }}</script>
-
-{% style %}
-  .bns-product-reviews__list { display: grid; gap: 12px; padding: 0; list-style: none; }
-  .bns-product-reviews__list li { padding: 14px; border: 1px solid #dce5ed; border-radius: 8px; }
-  .bns-product-reviews__list p { margin: 8px 0 0; }
-  .bns-product-reviews__form { display: grid; gap: 8px; max-width: 560px; margin-top: 24px; }
-  .bns-product-reviews__form :is(input:not([type="hidden"]), select, textarea) { width: 100%; min-height: 44px; padding: 8px 12px; }
-  .bns-product-reviews__form .button { justify-self: start; min-height: 44px; }
-{% endstyle %}
+<script type="application/ld+json">{{ product | structured_data }}</script>
 {% stylesheet %}
+.product-rating-summary{display:inline-flex;align-items:center;gap:8px;grid-column:1/-1;margin:0 0 18px;color:inherit;text-decoration:none;font-size:14px}
+.product-rating-summary:hover{text-decoration:underline}
+.product-rating-stars{color:#e5a900;letter-spacing:2px;white-space:nowrap}
+.product-reviews{margin:28px 0;padding:24px;border:1px solid #dce4e9;border-radius:12px;background:#fff}
+.product-reviews__heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}
+.product-reviews__heading h2{margin:4px 0 0;font-size:clamp(22px,3vw,30px)}
+.product-reviews__eyebrow{margin:0;color:#496b84;font-size:11px;letter-spacing:.12em}
+.product-reviews__score{display:flex;align-items:center;gap:8px;margin:0;color:#526575;font-size:14px}
+.product-reviews__score strong{color:#152f43;font-size:18px}
+.product-reviews__list{display:grid;gap:12px}
+.product-review{padding:16px;border:1px solid #e5ebef;border-radius:10px}
+.product-review__top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.product-review p{margin:10px 0 0;color:#455867;line-height:1.6}
+@media(max-width:600px){.product-reviews{padding:18px}.product-reviews__heading{align-items:flex-start;flex-direction:column}.product-review__top{align-items:flex-start;flex-direction:column;gap:6px}}
 .product-detail-info.wholesale-off .sp-wholesale-card,
 .product-detail-info.wholesale-off .sp-wholesale-qty-note{display:none!important}
 .product-detail-info.wholesale-merged .sp-wholesale-card{display:none!important}

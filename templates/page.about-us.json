@@ -14,55 +14,83 @@
       "settings": {
         "hero_background_position": "center center",
         "hero_overlay": 35,
-        "eyebrow": "TENTANG BAITANDSTRIKE",
-        "heading": "Mitra pengadaan perlengkapan pancing untuk bisnis Anda",
-        "hero_text": "BAITANDSTRIKE membantu toko pancing, reseller, dan distributor mencari produk, meminta penawaran, dan merencanakan pengadaan stok.",
-        "primary_label": "Daftar Jadi Mitra B2B",
-        "secondary_label": "Lihat Katalog",
-        "intro_eyebrow": "CARA KERJA",
-        "intro_heading": "Dari pilih produk sampai minta penawaran",
-        "intro_text": "<p>Buka <a href=\"/collections/all\">katalog produk</a> untuk melihat pilihan joran, reel, senar, umpan, kail, dan aksesori. Jika tombol <strong>Add to Quote</strong> tersedia, pilih varian dan jumlah lalu tambah produk ke daftar penawaran. Periksa daftarnya di <a href=\"/pages/quote-cart\">Quote Cart</a> sebelum mengirim permintaan.</p><p>Sudah punya akun? <a href=\"/account/login\">Masuk ke akun Bait &amp; Strike</a>. Untuk pertanyaan tentang produk atau kerja sama, hubungi tim kami lewat halaman <a href=\"/pages/contact\">Contact</a>.</p>",
-        "services_eyebrow": "LAYANAN",
-        "services_heading": "Dukungan untuk pengadaan stok",
-        "audience_eyebrow": "MITRA KAMI",
-        "audience_heading": "Siapa yang kami layani",
-        "why_eyebrow": "KERJA SAMA",
-        "why_heading": "Yang bisa Anda diskusikan dengan tim kami",
-        "cta_eyebrow": "PENDAFTARAN MITRA",
-        "cta_heading": "Siap mulai kerja sama?",
-        "cta_text": "Isi formulir dengan data usaha dan kontak Anda. Tim kami akan meninjau pendaftaran secara manual sebelum persetujuan.",
-        "cta_label": "Daftar Jadi Mitra B2B",
+        "eyebrow": "MITRA BISNIS BAIT & STRIKE",
+        "heading": "Partner Bisnis Perlengkapan Pancing untuk Toko & Reseller",
+        "hero_text": "Bait & Strike membantu toko pancing, reseller, dan pelaku usaha mendapatkan produk berkualitas dengan pengadaan yang praktis, harga kompetitif, dan dukungan tim.",
+        "primary_label": "Daftar B2B",
+        "secondary_label": "Tanya Tim Kami",
+        "intro_eyebrow": "UNTUK KEBUTUHAN USAHA",
+        "intro_heading": "Lebih dari sekadar supplier.",
+        "intro_text": "<p>Kami memahami kebutuhan bisnis berbeda dari kebutuhan retail. Bait & Strike mendukung toko pancing, reseller, penjual marketplace, distributor, dan partner bisnis dengan pilihan produk serta proses pengadaan yang lebih praktis.</p>",
+        "services_eyebrow": "YANG KAMI TAWARKAN",
+        "services_heading": "Dukungan untuk pertumbuhan bisnis Anda.",
+        "audience_eyebrow": "SIAPA YANG KAMI DUKUNG",
+        "audience_heading": "Partner untuk berbagai bisnis pancing.",
+        "why_eyebrow": "MENGAPA BAIT & STRIKE",
+        "why_heading": "Dibangun dengan mengutamakan kebutuhan bisnis.",
+        "cta_eyebrow": "MARI BERTUMBUH BERSAMA",
+        "cta_heading": "Siap mulai kerja sama dengan kami?",
+        "cta_text": "Daftar melalui menu Akun → Daftar B2B. Tim kami meninjau setiap pengajuan secara manual sebelum persetujuan.",
+        "cta_label": "Daftar B2B",
         "primary_link": "/wholesale-signup?sp_menu=wholesale-signup",
-        "secondary_link": "/collections/all",
+        "secondary_link": "/pages/contact",
         "cta_link": "/wholesale-signup?sp_menu=wholesale-signup"
       },
       "blocks": {
+        "b0": {
+          "type": "stat",
+          "settings": {
+            "number": "01",
+            "label": "Fokus pada bisnis"
+          }
+        },
+        "b1": {
+          "type": "stat",
+          "settings": {
+            "number": "02",
+            "label": "Pasokan tepercaya"
+          }
+        },
+        "b2": {
+          "type": "stat",
+          "settings": {
+            "number": "03",
+            "label": "Harga kompetitif"
+          }
+        },
+        "b3": {
+          "type": "stat",
+          "settings": {
+            "number": "04",
+            "label": "Kemitraan jangka panjang"
+          }
+        },
         "b4": {
           "type": "service",
           "settings": {
-            "title": "Katalog perlengkapan pancing",
-            "text": "Temukan joran, reel, senar, umpan, kail, dan aksesori sesuai kebutuhan pelanggan Anda."
+            "title": "Pilihan Produk Lengkap",
+            "text": "Pilihan perlengkapan pancing dan produk pendukung untuk kebutuhan usaha."
           }
         },
         "b5": {
           "type": "service",
           "settings": {
-            "title": "Permintaan penawaran",
-            "text": "Kirim daftar produk dan jumlah yang Anda butuhkan melalui Quote Cart."
+            "title": "Harga Kompetitif",
+            "text": "Program B2B membantu partner mendapatkan harga yang sesuai untuk usahanya."
           }
         },
         "b6": {
           "type": "service",
           "settings": {
-            "title": "Pengadaan stok",
-            "text": "Diskusikan kebutuhan restok atau pesanan dalam jumlah besar dengan tim kami."
+            "title": "Pengadaan untuk Bisnis",
+            "text": "Dukungan untuk kebutuhan stok dan pemesanan usaha."
           }
         },
         "b7": {
           "type": "service",
           "settings": {
-            "title": "Pendaftaran mitra",
-            "text": "Daftarkan usaha Anda untuk mulai membahas kerja sama B2B."
+            "title": "Kemitraan Jangka Panjang",
+            "text": "Kami membangun kerja sama melalui komunikasi yang jelas dan konsisten."
           }
         },
         "b8": {
@@ -70,7 +98,7 @@
           "settings": {
             "icon": "01",
             "title": "Toko Pancing",
-            "text": "Cari perlengkapan untuk melengkapi stok toko Anda."
+            "text": "Dukungan pengadaan untuk toko pancing dan retail."
           }
         },
         "b9": {
@@ -78,7 +106,7 @@
           "settings": {
             "icon": "02",
             "title": "Reseller",
-            "text": "Produk untuk mendukung bisnis reseller Anda."
+            "text": "Pilihan produk untuk mendukung usaha reseller."
           }
         },
         "b10": {
@@ -86,23 +114,23 @@
           "settings": {
             "icon": "03",
             "title": "Penjual Marketplace",
-            "text": "Temukan produk dan varian untuk katalog online Anda."
+            "text": "Perluas katalog dan pilihan produk yang Anda jual."
           }
         },
         "b11": {
           "type": "audience",
           "settings": {
             "icon": "04",
-            "title": "Distributor dan Dealer",
-            "text": "Diskusikan kebutuhan pengadaan dan distribusi."
+            "title": "Distributor & Dealer",
+            "text": "Peluang kerja sama pengadaan dan distribusi."
           }
         },
         "b12": {
           "type": "audience",
           "settings": {
             "icon": "05",
-            "title": "Komunitas dan Organisasi",
-            "text": "Ajukan kebutuhan perlengkapan untuk kegiatan memancing."
+            "title": "Komunitas & Organisasi",
+            "text": "Dukungan untuk event, komunitas, dan kegiatan memancing."
           }
         },
         "b13": {
@@ -110,43 +138,47 @@
           "settings": {
             "icon": "06",
             "title": "Usaha Lainnya",
-            "text": "Hubungi tim kami untuk membahas kebutuhan pengadaan Anda."
+            "text": "Punya kebutuhan khusus? Diskusikan dengan tim kami."
           }
         },
         "b14": {
           "type": "why",
           "settings": {
             "number": "01",
-            "title": "Pilihan produk",
-            "text": "Sampaikan kategori, varian, dan jumlah produk yang Anda cari."
+            "title": "Fokus pada Bisnis",
+            "text": "Memperhatikan nilai bisnis, margin, kualitas, dan kebutuhan partner."
           }
         },
         "b15": {
           "type": "why",
           "settings": {
             "number": "02",
-            "title": "Ketersediaan stok",
-            "text": "Tanyakan ketersediaan untuk jumlah dan varian yang dibutuhkan."
+            "title": "Pasokan Tepercaya",
+            "text": "Membantu partner menjaga ketersediaan produk untuk operasional toko."
           }
         },
         "b16": {
           "type": "why",
           "settings": {
             "number": "03",
-            "title": "Harga dan pengiriman",
-            "text": "Diskusikan harga serta tujuan pengiriman saat meminta penawaran."
+            "title": "Harga Kompetitif",
+            "text": "Skema B2B mendukung struktur harga dan margin bisnis."
           }
         },
         "b17": {
           "type": "why",
           "settings": {
             "number": "04",
-            "title": "Rencana restok",
-            "text": "Sampaikan jadwal dan kebutuhan pengadaan rutin usaha Anda."
+            "title": "Kemitraan Jangka Panjang",
+            "text": "Membangun hubungan berkelanjutan, bukan sekadar transaksi."
           }
         }
       },
       "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
         "b4",
         "b5",
         "b6",
