@@ -8,6 +8,11 @@
  * ------------------------------------------------------------
  */
 {
+  "customer_access": {
+    "orders": "Account & orders",
+    "dialog_intro": "Sign in to your customer account or apply for a wholesale partnership.",
+    "login_button": "Sign in to your account"
+  },
   "general": {
     "skip": "Lewati ke konten",
     "menu": "Menu",
