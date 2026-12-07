@@ -55,6 +55,10 @@
         "bulk_order": true
       }
     },
+    "shopee_reviews": {
+      "type": "shopee-product-reviews",
+      "settings": {}
+    },
     "recommendations": {
       "type": "product-recommendations",
       "settings": {}
@@ -62,6 +66,7 @@
   },
   "order": [
     "main",
+    "shopee_reviews",
     "recommendations"
   ]
 }
