@@ -20,7 +20,13 @@
             "eyebrow": "READY FOR YOUR NEXT TRIP",
             "title": "Joran, reel, umpan dan aksesori dalam satu tempat",
             "button_label": "LIHAT PRODUK BARU",
-            "link": "/collections/new-arrival"
+            "link": "/collections/new-arrival",
+            "mobile_image": "shopify://shop_images/exec-ea210ddb-c19d-4921-818b-bb5140861d9a_41938cc7-7f25-4996-bef8-bfdbefd84112.png",
+            "mobile_eyebrow": "KHUSUS TOKO PANCING & RESELLER",
+            "mobile_description": "Harga grosir dan dukungan untuk mengembangkan usahamu.",
+            "mobile_title": "Tumbuh Bareng BAIT&STRIKE",
+            "mobile_button_label": "DAFTAR JADI MITRA",
+            "mobile_link": "/wholesale-signup?sp_menu=wholesale-signup"
           }
         },
         "promo_2": {
@@ -32,20 +38,6 @@
             "title": "Temukan perlengkapan yang pas untuk setiap teknik memancing",
             "button_label": "JELAJAHI SEMUA PRODUK",
             "link": "/collections/all"
-          }
-        },
-        "promo_3": {
-          "type": "promo",
-          "settings": {
-            "image": "shopify://shop_images/exec-ea210ddb-c19d-4921-818b-bb5140861d9a_41938cc7-7f25-4996-bef8-bfdbefd84112.png",
-            "asset": "",
-            "image_url": "",
-            "eyebrow": "KHUSUS TOKO PANCING & RESELLER",
-            "description": "Harga grosir dan dukungan untuk mengembangkan usahamu.",
-            "title": "Tumbuh Bareng BAIT&STRIKE",
-            "button_label": "DAFTAR JADI MITRA",
-            "link": "/wholesale-signup?sp_menu=wholesale-signup",
-            "mobile_only": true
           }
         },
         "best_0_0": {
@@ -268,7 +260,6 @@
       "block_order": [
         "promo_1",
         "promo_2",
-        "promo_3",
         "best_0_0",
         "best_0_1",
         "best_0_2",
