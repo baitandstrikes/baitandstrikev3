@@ -12,6 +12,12 @@
 {% endif %}
 <section class="commerce-home" aria-label="{{ section.settings.heading | escape }}">
   <div class="commerce-home__inner wrap">
+    <div class="commerce-home__wholesale">
+      <a class="commerce-home__wholesale-link" href="/wholesale-signup?sp_menu=wholesale-signup">
+        {% if routes.root_url == '/en' %}Become a Wholesale Partner{% else %}Daftar Jadi Mitra{% endif %}
+      </a>
+      <p>{% if routes.root_url == '/en' %}Access wholesale pricing for tackle shops and resellers after approval.{% else %}Akses harga grosir untuk toko pancing dan reseller setelah pengajuan disetujui.{% endif %}</p>
+    </div>
     <div class="commerce-home__top">
       <div class="commerce-promo" data-slideshow data-autoplay="true" data-delay="6000" aria-roledescription="carousel" aria-label="Promo BAITANDSTRIKE">
         <div class="commerce-promo__slides">
@@ -90,6 +96,40 @@ body.page-index .site-header.is-transparent,body.page-index .site-header.is-tran
   body.page-index.catalog-refresh .commerce-products{flex:0 0 auto;min-height:auto}
 }
 {% endstylesheet %}
+<style>
+.commerce-home__wholesale {
+  display: none;
+}
+@media (max-width: 749px) {
+  .commerce-home__wholesale {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .commerce-home__wholesale-link {
+    display: grid;
+    min-height: 44px;
+    padding: 8px 12px;
+    place-items: center;
+    border-radius: 8px;
+    background: #ffda18;
+    color: #172431;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .commerce-home__wholesale-link:focus-visible {
+    outline: 2px solid #123f5f;
+    outline-offset: 2px;
+  }
+  .commerce-home__wholesale p {
+    margin: 0;
+    color: #334556;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}
+</style>
 {% schema %}
 {
   "name": "Commerce Homepage",
