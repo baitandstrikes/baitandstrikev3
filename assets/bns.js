@@ -243,21 +243,13 @@ const initSlideshow = (el) => {
  if (el.dataset.ready) return; el.dataset.ready = 'true';
  const slides = [...el.querySelectorAll('[data-slide]')]; const dots = [...el.querySelectorAll('[data-slide-to]')];
  if (!slides.length) return;
- const mobileViewport = window.matchMedia('(max-width: 749px)');
- const visibleSlides = () => slides.filter(slide => !slide.hasAttribute('data-mobile-only') || mobileViewport.matches);
- const visibleDots = () => dots.filter(dot => !dot.hasAttribute('data-mobile-only') || mobileViewport.matches);
  let index = 0, timer, paused = reduced, hovering = false, focused = false;
  const change = (next) => {
- const items = visibleSlides();
- if (!items.length) return;
- index = (next + items.length) % items.length;
- const activeSlide = items[index];
- slides.forEach(slide => { const active = slide === activeSlide; slide.classList.toggle('is-active', active); slide.inert = !active; slide.setAttribute('aria-hidden', String(!active)); });
- const activeDot = visibleDots()[index];
- dots.forEach(dot => { const active = dot === activeDot; dot.classList.toggle('is-active', active); if (active) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current'); });
+ index = (next + slides.length) % slides.length;
+ slides.forEach((slide, i) => { const active = i === index; slide.classList.toggle('is-active', active); slide.inert = !active; slide.setAttribute('aria-hidden', String(!active)); });
+ dots.forEach((dot, i) => { dot.classList.toggle('is-active', i === index); if (i === index) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current'); });
  };
- const start = () => { clearInterval(timer); if (el.dataset.autoplay === 'true' && !paused && !hovering && !focused && !document.hidden && visibleSlides().length > 1 && el.isConnected) timer = setInterval(() => change(index + 1), Number(el.dataset.delay) || 7000); };
- mobileViewport.addEventListener('change', () => { change(Math.min(index, visibleSlides().length - 1)); start(); });
+ const start = () => { clearInterval(timer); if (el.dataset.autoplay === 'true' && !paused && !hovering && !focused && !document.hidden && slides.length > 1 && el.isConnected) timer = setInterval(() => change(index + 1), Number(el.dataset.delay) || 7000); };
  el.addEventListener('click', event => { const dot = event.target.closest('[data-slide-to]'); if (dot) change(Number(dot.dataset.slideTo)); if (event.target.closest('[data-slide-next]')) change(index + 1); if (event.target.closest('[data-slide-prev]')) change(index - 1); const pause = event.target.closest('[data-slide-pause]'); if (pause) { paused = !paused; pause.setAttribute('aria-label', paused ? pause.dataset.play : pause.dataset.pause); setPlaybackIcon(pause, paused); } start(); });
  el.addEventListener('mouseenter', () => { hovering = true; start(); }); el.addEventListener('mouseleave', () => { hovering = false; start(); });
  el.addEventListener('focusin', () => { focused = true; start(); }); el.addEventListener('focusout', () => { focused = el.contains(document.activeElement); setTimeout(() => { focused = el.contains(document.activeElement); start(); }, 0); });
