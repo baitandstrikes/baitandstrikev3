@@ -241,26 +241,29 @@ const updateProvince = (country, initial = false) => {
 };
 const initSlideshow = (el) => {
  if (el.dataset.ready) return; el.dataset.ready = 'true';
- const slides = [...el.querySelectorAll('[data-slide]')]; const dots = [...el.querySelectorAll('[data-slide-to]')];
- if (!slides.length) return;
+ const allSlides = [...el.querySelectorAll('[data-slide]')]; const allDots = [...el.querySelectorAll('[data-slide-to]')];
+ if (!allSlides.length) return;
+ const mobile = window.matchMedia('(max-width: 749px)');
+ const visibleSlides = () => allSlides.filter(slide => mobile.matches || !slide.hasAttribute('data-mobile-only'));
+ const visibleDots = () => allDots.filter(dot => mobile.matches || !dot.hasAttribute('data-mobile-only'));
  let index = 0, timer, paused = reduced, hovering = false, focused = false;
  const change = (next) => {
- index = (next + slides.length) % slides.length;
- slides.forEach((slide, i) => { const active = i === index; slide.classList.toggle('is-active', active); slide.inert = !active; slide.setAttribute('aria-hidden', String(!active)); });
- dots.forEach((dot, i) => { dot.classList.toggle('is-active', i === index); if (i === index) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current'); });
+  const slides = visibleSlides(), dots = visibleDots();
+  if (!slides.length) return;
+  index = (next + slides.length) % slides.length;
+  allSlides.forEach(slide => { const active = slide === slides[index]; slide.classList.toggle('is-active', active); slide.inert = !active; slide.setAttribute('aria-hidden', String(!active)); });
+  allDots.forEach(dot => { const active = dot === dots[index]; dot.classList.toggle('is-active', active); if (active) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current'); });
  };
- const start = () => { clearInterval(timer); if (el.dataset.autoplay === 'true' && !paused && !hovering && !focused && !document.hidden && slides.length > 1 && el.isConnected) timer = setInterval(() => change(index + 1), Number(el.dataset.delay) || 7000); };
- el.addEventListener('click', event => { const dot = event.target.closest('[data-slide-to]'); if (dot) change(Number(dot.dataset.slideTo)); if (event.target.closest('[data-slide-next]')) change(index + 1); if (event.target.closest('[data-slide-prev]')) change(index - 1); const pause = event.target.closest('[data-slide-pause]'); if (pause) { paused = !paused; pause.setAttribute('aria-label', paused ? pause.dataset.play : pause.dataset.pause); setPlaybackIcon(pause, paused); } start(); });
+ const start = () => { clearInterval(timer); if (el.dataset.autoplay === 'true' && !paused && !hovering && !focused && !document.hidden && visibleSlides().length > 1 && el.isConnected) timer = setInterval(() => change(index + 1), Number(el.dataset.delay) || 7000); };
+ el.addEventListener('click', event => { const dot = event.target.closest('[data-slide-to]'); if (dot) { const target = visibleDots().indexOf(dot); if (target >= 0) change(target); } if (event.target.closest('[data-slide-next]')) change(index + 1); if (event.target.closest('[data-slide-prev]')) change(index - 1); const pause = event.target.closest('[data-slide-pause]'); if (pause) { paused = !paused; pause.setAttribute('aria-label', paused ? pause.dataset.play : pause.dataset.pause); setPlaybackIcon(pause, paused); } start(); });
  el.addEventListener('mouseenter', () => { hovering = true; start(); }); el.addEventListener('mouseleave', () => { hovering = false; start(); });
  el.addEventListener('focusin', () => { focused = true; start(); }); el.addEventListener('focusout', () => { focused = el.contains(document.activeElement); setTimeout(() => { focused = el.contains(document.activeElement); start(); }, 0); });
  document.addEventListener('visibilitychange', start);
  el.addEventListener('bns:slide', event => { change(Number(event.detail)); paused = true; start(); });
  el.addEventListener('bns:unload', () => clearInterval(timer), { once: true });
  const pause = el.querySelector('[data-slide-pause]');
- if (pause) {
-   setPlaybackIcon(pause, paused);
-   if (reduced) pause.setAttribute('aria-label', pause.dataset.play);
- }
+ if (pause) { setPlaybackIcon(pause, paused); if (reduced) pause.setAttribute('aria-label', pause.dataset.play); }
+ mobile.addEventListener('change', () => { index = 0; change(0); start(); });
  change(0); start();
 };
 const initCategoryMenu = (menu) => {
@@ -463,4 +466,3 @@ document.addEventListener('shopify:block:select', event => { const slide = event
 document.addEventListener('bns:cart-refresh', event => afterCartAdd(event.detail?.form));
 updateHeader(); init(); mergeWholesalePrices(); formatWholesaleCards(); watchWholesalePrices();
 })();
-
