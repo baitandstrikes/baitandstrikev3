@@ -34,7 +34,7 @@
             "link": "/collections/all"
           }
         },
-                "promo_3": {
+        "promo_3": {
           "type": "promo",
           "settings": {
             "image": "shopify://shop_images/exec-ea210ddb-c19d-4921-818b-bb5140861d9a_41938cc7-7f25-4996-bef8-bfdbefd84112.png",
@@ -48,7 +48,7 @@
             "mobile_only": true
           }
         },
-"best_0_0": {
+        "best_0_0": {
           "type": "best_sku",
           "settings": {
             "product": "lurekiller-shore-jigging-3-0m-jp041",
