@@ -12,19 +12,13 @@
 {% endif %}
 <section class="commerce-home" aria-label="{{ section.settings.heading | escape }}">
   <div class="commerce-home__inner wrap">
-    <div class="commerce-home__wholesale">
-      <a class="commerce-home__wholesale-link" href="/wholesale-signup?sp_menu=wholesale-signup">
-        {% if routes.root_url == '/en' %}Become a Wholesale Partner{% else %}Daftar Jadi Mitra{% endif %}
-      </a>
-      <p>{% if routes.root_url == '/en' %}Access wholesale pricing for tackle shops and resellers after approval.{% else %}Akses harga grosir untuk toko pancing dan reseller setelah pengajuan disetujui.{% endif %}</p>
-    </div>
     <div class="commerce-home__top">
       <div class="commerce-promo" data-slideshow data-autoplay="true" data-delay="6000" aria-roledescription="carousel" aria-label="Promo BAITANDSTRIKE">
         <div class="commerce-promo__slides">
           {% for block in section.blocks %}{% if block.type == 'promo' %}
             <article class="commerce-promo__slide{% if forloop.first %} is-active{% endif %}" data-slide {% unless forloop.first %}inert aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
               {% if block.settings.image %}{{ block.settings.image | image_url: width: 900 | image_tag: loading: 'eager', widths: '420, 640, 900', sizes: '(min-width: 990px) 28vw, 100vw', alt: block.settings.title }}{% elsif block.settings.asset != blank %}<img src="{{ block.settings.asset | asset_url }}" width="900" height="900" fetchpriority="high" alt="{{ block.settings.title | escape }}">{% elsif block.settings.image_url != blank %}<img src="{{ block.settings.image_url | escape }}" width="900" height="900" alt="{{ block.settings.title | escape }}">{% else %}<img src="{{ 'category-1.svg' | asset_url }}" width="900" height="900" alt="">{% endif %}
-              <div class="commerce-promo__copy"><p>{{ block.settings.eyebrow | escape }}</p><h2>{{ block.settings.title | escape }}</h2><a class="button" href="{{ block.settings.link | default: routes.all_products_collection_url }}">{{ block.settings.button_label | escape }}</a></div>
+              <div class="commerce-promo__copy"><p>{{ block.settings.eyebrow | escape }}</p><h2>{{ block.settings.title | escape }}</h2><a class="button" href="{{ block.settings.link | default: routes.all_products_collection_url }}">{{ block.settings.button_label | escape }}</a><a class="mobile-partner-cta" href="/wholesale-signup?sp_menu=wholesale-signup">{% if routes.root_url == '/en' %}Become a Wholesale Partner{% else %}Daftar Jadi Mitra{% endif %}</a><p class="mobile-partner-note">{% if routes.root_url == '/en' %}Harga grosir &amp; dukungan untuk reseller{% else %}Harga grosir &amp; dukungan untuk reseller{% endif %}</p></div>
             </article>
           {% endif %}{% endfor %}
         </div>
@@ -96,6 +90,11 @@ body.page-index .site-header.is-transparent,body.page-index .site-header.is-tran
   body.page-index.catalog-refresh .commerce-products{flex:0 0 auto;min-height:auto}
 }
 {% endstylesheet %}
+<style>
+.mobile-partner-cta,.mobile-partner-note{display:none}
+@media(max-width:749px){.commerce-promo__slide{background-image:url('https://cdn.shopify.com/s/files/1/0837/1195/1076/files/bns-store-hero.jpg');background-size:cover;background-position:center}.commerce-promo__copy{background:linear-gradient(90deg,rgba(8,28,48,.94),rgba(8,28,48,.2));inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:22px}.mobile-partner-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;padding:0 18px;border-radius:7px;background:#ffda18;color:#172431;font-weight:700;text-decoration:none}.mobile-partner-note{display:block;margin:8px 0 0;color:#fff;font-size:12px}}
+</style>
+
 <style>
 .commerce-home__wholesale {
   display: none;
