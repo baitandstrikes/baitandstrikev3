@@ -16,7 +16,7 @@
       <div class="commerce-promo" data-slideshow data-autoplay="true" data-delay="6000" aria-roledescription="carousel" aria-label="Promo BAITANDSTRIKE">
         <div class="commerce-promo__slides">
           {% for block in section.blocks %}{% if block.type == 'promo' %}
-            <article class="commerce-promo__slide{% if forloop.first %} is-active{% endif %}" data-slide {% unless forloop.first %}inert aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
+            <article class="commerce-promo__slide{% if forloop.first %} is-active{% endif %}" data-slide {% if block.settings.mobile_only %}data-mobile-only{% endif %} {% unless forloop.first %}inert aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
               {% if block.settings.image %}{{ block.settings.image | image_url: width: 900 | image_tag: loading: 'eager', widths: '420, 640, 900', sizes: '(min-width: 990px) 28vw, 100vw', alt: block.settings.title }}{% elsif block.settings.asset != blank %}<img src="{{ block.settings.asset | asset_url }}" width="900" height="900" fetchpriority="high" alt="{{ block.settings.title | escape }}">{% elsif block.settings.image_url != blank %}<img src="{{ block.settings.image_url | escape }}" width="900" height="900" alt="{{ block.settings.title | escape }}">{% else %}<img src="{{ 'category-1.svg' | asset_url }}" width="900" height="900" alt="">{% endif %}
               <div class="commerce-promo__copy">
                 <p>{{ block.settings.eyebrow | escape }}</p>
@@ -28,7 +28,7 @@
           {% endif %}{% endfor %}
         </div>
         <button class="commerce-arrow commerce-arrow--prev" data-slide-prev aria-label="Sebelumnya">‹</button><button class="commerce-arrow commerce-arrow--next" data-slide-next aria-label="Berikutnya">›</button>
-        <div class="commerce-dots">{% assign promo_index = 0 %}{% for block in section.blocks %}{% if block.type == 'promo' %}<button class="slide-dot{% if promo_index == 0 %} is-active{% endif %}" data-slide-to="{{ promo_index }}" aria-label="Slide {{ promo_index | plus: 1 }}"{% if promo_index == 0 %} aria-current="true"{% endif %}></button>{% assign promo_index = promo_index | plus: 1 %}{% endif %}{% endfor %}</div>
+        <div class="commerce-dots">{% assign promo_index = 0 %}{% for block in section.blocks %}{% if block.type == 'promo' %}<button class="slide-dot{% if promo_index == 0 %} is-active{% endif %}" data-slide-to="{{ promo_index }}" {% if block.settings.mobile_only %}data-mobile-only{% endif %} aria-label="Slide {{ promo_index | plus: 1 }}"{% if promo_index == 0 %} aria-current="true"{% endif %}></button>{% assign promo_index = promo_index | plus: 1 %}{% endif %}{% endfor %}</div>
       </div>
       <div class="commerce-highlight" data-carousel>
         <div class="commerce-heading"><div><span>{% if best_skus.size > 0 %}PRODUK POPULER PER KATEGORI{% else %}PRODUK PILIHAN BNS{% endif %}</span><h2>{{ section.settings.heading | escape }}</h2></div><div><button data-carousel-prev aria-label="Produk sebelumnya">‹</button><button data-carousel-next aria-label="Produk berikutnya">›</button></div></div>
@@ -94,6 +94,7 @@ body.page-index .site-header.is-transparent,body.page-index .site-header.is-tran
   body.page-index.catalog-refresh .commerce-highlight{height:auto;min-height:423px;overflow:visible}
   body.page-index.catalog-refresh .commerce-products{flex:0 0 auto;min-height:auto}
 }
+@media(min-width:750px){.commerce-promo__slide[data-mobile-only],.commerce-dots [data-mobile-only]{display:none!important}}
 {% endstylesheet %}
 {% schema %}
 {
@@ -128,7 +129,8 @@ body.page-index .site-header.is-transparent,body.page-index .site-header.is-tran
         {"type":"text","id":"description","label":"Keterangan"},
         {"type":"text","id":"title","label":"Judul","default":"Lengkapi trip berikutnya"},
         {"type":"text","id":"button_label","label":"Tombol","default":"BELANJA SEKARANG"},
-        {"type":"url","id":"link","label":"Tautan"}
+        {"type":"url","id":"link","label":"Tautan"},
+        {"type":"checkbox","id":"mobile_only","label":"Tampilkan hanya di ponsel","default":false}
       ]
     }
   ],
