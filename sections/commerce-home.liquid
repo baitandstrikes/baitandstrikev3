@@ -12,24 +12,23 @@
 {% endif %}
 <section class="commerce-home" aria-label="{{ section.settings.heading | escape }}">
   <div class="commerce-home__inner wrap">
-    <div class="commerce-home__wholesale">
-      <a class="commerce-home__wholesale-link" href="/wholesale-signup?sp_menu=wholesale-signup">
-        {% if routes.root_url == '/en' %}Become a Wholesale Partner{% else %}Daftar Jadi Mitra{% endif %}
-      </a>
-      <p>{% if routes.root_url == '/en' %}Access wholesale pricing for tackle shops and resellers after approval.{% else %}Akses harga grosir untuk toko pancing dan reseller setelah pengajuan disetujui.{% endif %}</p>
-    </div>
     <div class="commerce-home__top">
       <div class="commerce-promo" data-slideshow data-autoplay="true" data-delay="6000" aria-roledescription="carousel" aria-label="Promo BAITANDSTRIKE">
         <div class="commerce-promo__slides">
           {% for block in section.blocks %}{% if block.type == 'promo' %}
-            <article class="commerce-promo__slide{% if forloop.first %} is-active{% endif %}" data-slide {% unless forloop.first %}inert aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
+            <article class="commerce-promo__slide{% if forloop.first %} is-active{% endif %}" data-slide {% if block.settings.mobile_only %}data-mobile-only{% endif %} {% unless forloop.first %}inert aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
               {% if block.settings.image %}{{ block.settings.image | image_url: width: 900 | image_tag: loading: 'eager', widths: '420, 640, 900', sizes: '(min-width: 990px) 28vw, 100vw', alt: block.settings.title }}{% elsif block.settings.asset != blank %}<img src="{{ block.settings.asset | asset_url }}" width="900" height="900" fetchpriority="high" alt="{{ block.settings.title | escape }}">{% elsif block.settings.image_url != blank %}<img src="{{ block.settings.image_url | escape }}" width="900" height="900" alt="{{ block.settings.title | escape }}">{% else %}<img src="{{ 'category-1.svg' | asset_url }}" width="900" height="900" alt="">{% endif %}
-              <div class="commerce-promo__copy"><p>{{ block.settings.eyebrow | escape }}</p><h2>{{ block.settings.title | escape }}</h2><a class="button" href="{{ block.settings.link | default: routes.all_products_collection_url }}">{{ block.settings.button_label | escape }}</a></div>
+              <div class="commerce-promo__copy">
+                <p>{{ block.settings.eyebrow | escape }}</p>
+                {% if block.settings.description != blank %}<p class="commerce-promo__description">{{ block.settings.description | escape }}</p>{% endif %}
+                <h2>{{ block.settings.title | escape }}</h2>
+                <a class="button" href="{{ block.settings.link | default: routes.all_products_collection_url }}">{{ block.settings.button_label | escape }}</a>
+              </div>
             </article>
           {% endif %}{% endfor %}
         </div>
         <button class="commerce-arrow commerce-arrow--prev" data-slide-prev aria-label="Sebelumnya">‹</button><button class="commerce-arrow commerce-arrow--next" data-slide-next aria-label="Berikutnya">›</button>
-        <div class="commerce-dots">{% assign promo_index = 0 %}{% for block in section.blocks %}{% if block.type == 'promo' %}<button class="slide-dot{% if promo_index == 0 %} is-active{% endif %}" data-slide-to="{{ promo_index }}" aria-label="Slide {{ promo_index | plus: 1 }}"{% if promo_index == 0 %} aria-current="true"{% endif %}></button>{% assign promo_index = promo_index | plus: 1 %}{% endif %}{% endfor %}</div>
+        <div class="commerce-dots">{% assign promo_index = 0 %}{% for block in section.blocks %}{% if block.type == 'promo' %}<button class="slide-dot{% if promo_index == 0 %} is-active{% endif %}" data-slide-to="{{ promo_index }}" {% if block.settings.mobile_only %}data-mobile-only{% endif %} aria-label="Slide {{ promo_index | plus: 1 }}"{% if promo_index == 0 %} aria-current="true"{% endif %}></button>{% assign promo_index = promo_index | plus: 1 %}{% endif %}{% endfor %}</div>
       </div>
       <div class="commerce-highlight" data-carousel>
         <div class="commerce-heading"><div><span>{% if best_skus.size > 0 %}PRODUK POPULER PER KATEGORI{% else %}PRODUK PILIHAN BNS{% endif %}</span><h2>{{ section.settings.heading | escape }}</h2></div><div><button data-carousel-prev aria-label="Produk sebelumnya">‹</button><button data-carousel-next aria-label="Produk berikutnya">›</button></div></div>
@@ -83,7 +82,7 @@
 </section>
 {% stylesheet %}
 body.page-index .site-header.is-transparent,body.page-index .site-header.is-transparent:not(.scrolled){margin-bottom:0!important;background:#123f5f!important;color:#fff!important}
-.commerce-home{background:#f2f3f4;padding:18px 0 22px;color:#1d2730}.commerce-home__inner{background:#fff;padding:18px}.commerce-home__top{display:grid;grid-template-columns:minmax(280px,28%) minmax(0,1fr);gap:18px}.commerce-promo{position:relative;min-width:0;overflow:hidden;border-radius:18px;background:#dceaf4}.commerce-promo__slides{height:100%}.commerce-promo__slide{position:relative;height:100%;min-height:360px;overflow:hidden}.commerce-promo__slide:not(.is-active){display:none}.commerce-promo__slide>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.commerce-promo__slide:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#062b4366,#062b43cc)}.commerce-promo__copy{position:relative;z-index:1;display:flex;min-height:360px;flex-direction:column;justify-content:flex-end;align-items:center;padding:32px 24px;text-align:center;color:#fff}.commerce-promo__copy p{font-size:11px;font-weight:700;letter-spacing:.14em}.commerce-promo__copy h2{font-size:30px;font-weight:700;line-height:1.12;margin:8px 0 22px}.commerce-promo__copy .button{background:#fcdd16;border-color:#fcdd16;color:#102b3d;border-radius:24px}.commerce-arrow{position:absolute;z-index:2;top:48%;width:42px;height:56px;border:0;background:#fffffff0;font-size:34px;color:#52616b;box-shadow:0 3px 10px #0002}.commerce-arrow--prev{left:0;border-radius:0 6px 6px 0}.commerce-arrow--next{right:0;border-radius:6px 0 0 6px}.commerce-dots{position:absolute;z-index:2;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}.commerce-dots .slide-dot{border-color:#fff;background:#fff8}.commerce-dots .slide-dot.is-active{background:#fcdd16}.commerce-highlight{min-width:0;padding:2px 0}.commerce-heading{display:flex;align-items:flex-start;justify-content:space-between;margin:0 0 14px}.commerce-heading span{font-size:10px;color:#60717c;font-weight:700;letter-spacing:.1em}.commerce-heading h2{font-size:22px;font-weight:700;letter-spacing:0;margin:2px 0}.commerce-heading button{width:38px;height:38px;border:0;border-radius:4px;background:#f0f1f2;font-size:24px;margin-left:7px}.commerce-products{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(142px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.commerce-products::-webkit-scrollbar{display:none}.commerce-product{scroll-snap-align:start;display:grid;grid-template-rows:145px 1fr;min-width:0;padding:6px 12px 10px;border-right:1px solid #e5e8ea}.commerce-product__image{display:grid;place-items:center;min-width:0}.commerce-product__image img{width:100%;height:135px;object-fit:contain}.commerce-product__vendor{font-size:10px;font-weight:700;color:#5f6d75;margin:5px 0}.commerce-product h3{font-size:13px;font-weight:500;line-height:1.35;letter-spacing:0;height:53px;overflow:hidden;margin:0}.commerce-product__price{font-size:15px;color:#d9281c;font-weight:700;margin:6px 0}.commerce-stock{display:inline-block;background:#168c2d;color:#fff;border-radius:4px;padding:3px 7px;font-size:10px;font-weight:700;margin:0}.commerce-stock.is-out{background:#777}.commerce-services{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:18px}.commerce-services a{display:grid;grid-template-rows:40px auto auto;place-items:center;min-height:142px;padding:18px 10px;border-radius:14px;background:#e3f0fb;text-align:center;transition:transform .3s ease,box-shadow .3s ease}.commerce-services a:hover{transform:translateY(-3px);box-shadow:0 9px 22px #123f5f16}.commerce-services .icon{width:36px;height:36px;color:#1676bb;stroke-width:1.7}.commerce-services strong{font-size:12px;line-height:1.2;margin-top:5px}.commerce-services span{font-size:10px;line-height:1.3;margin-top:4px;color:#43545e}
+.commerce-home{background:#f2f3f4;padding:18px 0 22px;color:#1d2730}.commerce-home__inner{background:#fff;padding:18px}.commerce-home__top{display:grid;grid-template-columns:minmax(280px,28%) minmax(0,1fr);gap:18px}.commerce-promo{position:relative;min-width:0;overflow:hidden;border-radius:18px;background:#dceaf4}.commerce-promo__slides{height:100%}.commerce-promo__slide{position:relative;height:100%;min-height:360px;overflow:hidden}.commerce-promo__slide:not(.is-active){display:none}.commerce-promo__slide>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.commerce-promo__slide:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#062b4366,#062b43cc)}.commerce-promo__copy{position:relative;z-index:1;display:flex;min-height:360px;flex-direction:column;justify-content:flex-end;align-items:center;padding:32px 24px;text-align:center;color:#fff}.commerce-promo__copy p{font-size:11px;font-weight:700;letter-spacing:.14em}.commerce-promo__copy h2{font-size:30px;font-weight:700;line-height:1.12;margin:8px 0 22px}.commerce-promo__copy .button{background:#fcdd16;border-color:#fcdd16;color:#102b3d;border-radius:24px}.commerce-promo__copy .commerce-promo__description{max-width:30ch;margin:0 0 4px;font-size:13px;line-height:1.4;letter-spacing:0}.commerce-arrow{position:absolute;z-index:2;top:48%;width:42px;height:56px;border:0;background:#fffffff0;font-size:34px;color:#52616b;box-shadow:0 3px 10px #0002}.commerce-arrow--prev{left:0;border-radius:0 6px 6px 0}.commerce-arrow--next{right:0;border-radius:6px 0 0 6px}.commerce-dots{position:absolute;z-index:2;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}.commerce-dots .slide-dot{border-color:#fff;background:#fff8}.commerce-dots .slide-dot.is-active{background:#fcdd16}.commerce-highlight{min-width:0;padding:2px 0}.commerce-heading{display:flex;align-items:flex-start;justify-content:space-between;margin:0 0 14px}.commerce-heading span{font-size:10px;color:#60717c;font-weight:700;letter-spacing:.1em}.commerce-heading h2{font-size:22px;font-weight:700;letter-spacing:0;margin:2px 0}.commerce-heading button{width:38px;height:38px;border:0;border-radius:4px;background:#f0f1f2;font-size:24px;margin-left:7px}.commerce-products{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(142px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.commerce-products::-webkit-scrollbar{display:none}.commerce-product{scroll-snap-align:start;display:grid;grid-template-rows:145px 1fr;min-width:0;padding:6px 12px 10px;border-right:1px solid #e5e8ea}.commerce-product__image{display:grid;place-items:center;min-width:0}.commerce-product__image img{width:100%;height:135px;object-fit:contain}.commerce-product__vendor{font-size:10px;font-weight:700;color:#5f6d75;margin:5px 0}.commerce-product h3{font-size:13px;font-weight:500;line-height:1.35;letter-spacing:0;height:53px;overflow:hidden;margin:0}.commerce-product__price{font-size:15px;color:#d9281c;font-weight:700;margin:6px 0}.commerce-stock{display:inline-block;background:#168c2d;color:#fff;border-radius:4px;padding:3px 7px;font-size:10px;font-weight:700;margin:0}.commerce-stock.is-out{background:#777}.commerce-services{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:18px}.commerce-services a{display:grid;grid-template-rows:40px auto auto;place-items:center;min-height:142px;padding:18px 10px;border-radius:14px;background:#e3f0fb;text-align:center;transition:transform .3s ease,box-shadow .3s ease}.commerce-services a:hover{transform:translateY(-3px);box-shadow:0 9px 22px #123f5f16}.commerce-services .icon{width:36px;height:36px;color:#1676bb;stroke-width:1.7}.commerce-services strong{font-size:12px;line-height:1.2;margin-top:5px}.commerce-services span{font-size:10px;line-height:1.3;margin-top:4px;color:#43545e}
 @media(max-width:989px){.commerce-home__top{grid-template-columns:1fr}.commerce-promo__slide,.commerce-promo__copy{min-height:340px}.commerce-products{grid-auto-columns:minmax(150px,1fr)}.commerce-services{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:749px){.commerce-home{padding:8px 0 14px}.commerce-home__inner{width:100%;padding:10px}.commerce-home__top{gap:15px}.commerce-promo{border-radius:12px}.commerce-promo__slide,.commerce-promo__copy{min-height:315px}.commerce-promo__copy{padding:26px 34px}.commerce-promo__copy h2{font-size:27px}.commerce-highlight{padding:0 2px}.commerce-heading h2{font-size:19px}.commerce-products{grid-auto-columns:43vw}.commerce-product{grid-template-rows:125px 1fr;padding:4px 9px 10px}.commerce-product__image img{height:118px}.commerce-product h3{font-size:12px}.commerce-services{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.commerce-services a{min-height:125px;padding:14px 7px}.commerce-services strong{font-size:11px}.commerce-services span{font-size:9px}}
 @media(min-width:750px){body.page-index .wrap{width:calc(100% - 48px);max-width:1160px}body.page-index .announcement{min-height:38px;padding-block:10px}.site-header .header-main{height:82px}.site-header .main-nav,.site-header .nav-inner{height:40px}}
@@ -95,41 +94,8 @@ body.page-index .site-header.is-transparent,body.page-index .site-header.is-tran
   body.page-index.catalog-refresh .commerce-highlight{height:auto;min-height:423px;overflow:visible}
   body.page-index.catalog-refresh .commerce-products{flex:0 0 auto;min-height:auto}
 }
+@media(min-width:750px){.commerce-promo__slide[data-mobile-only],.commerce-dots [data-mobile-only]{display:none!important}}
 {% endstylesheet %}
-<style>
-.commerce-home__wholesale {
-  display: none;
-}
-@media (max-width: 749px) {
-  .commerce-home__wholesale {
-    display: grid;
-    gap: 6px;
-    margin-bottom: 12px;
-    text-align: center;
-  }
-  .commerce-home__wholesale-link {
-    display: grid;
-    min-height: 44px;
-    padding: 8px 12px;
-    place-items: center;
-    border-radius: 8px;
-    background: #ffda18;
-    color: #172431;
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .commerce-home__wholesale-link:focus-visible {
-    outline: 2px solid #123f5f;
-    outline-offset: 2px;
-  }
-  .commerce-home__wholesale p {
-    margin: 0;
-    color: #334556;
-    font-size: 13px;
-    line-height: 1.4;
-  }
-}
-</style>
 {% schema %}
 {
   "name": "Commerce Homepage",
@@ -140,7 +106,7 @@ body.page-index .site-header.is-transparent,body.page-index .site-header.is-tran
     {"type":"text","id":"heading","label":"Judul produk","default":"Product Highlight"},
     {"type":"range","id":"limit","label":"Jumlah produk","min":4,"max":12,"step":1,"default":4}
   ],
-  "max_blocks": 26,
+  "max_blocks": 27,
   "blocks": [
     {
       "type": "best_sku",
@@ -160,9 +126,11 @@ body.page-index .site-header.is-transparent,body.page-index .site-header.is-tran
         {"type":"text","id":"asset","label":"Nama asset gambar tema"},
         {"type":"url","id":"image_url","label":"URL gambar"},
         {"type":"text","id":"eyebrow","label":"Teks kecil","default":"PROMO BAITANDSTRIKE"},
+        {"type":"text","id":"description","label":"Keterangan"},
         {"type":"text","id":"title","label":"Judul","default":"Lengkapi trip berikutnya"},
         {"type":"text","id":"button_label","label":"Tombol","default":"BELANJA SEKARANG"},
-        {"type":"url","id":"link","label":"Tautan"}
+        {"type":"url","id":"link","label":"Tautan"},
+        {"type":"checkbox","id":"mobile_only","label":"Tampilkan hanya di ponsel","default":false}
       ]
     }
   ],

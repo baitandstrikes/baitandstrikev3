@@ -34,6 +34,20 @@
             "link": "/collections/all"
           }
         },
+        "promo_3": {
+          "type": "promo",
+          "settings": {
+            "image": "shopify://shop_images/exec-ea210ddb-c19d-4921-818b-bb5140861d9a_41938cc7-7f25-4996-bef8-bfdbefd84112.png",
+            "asset": "",
+            "image_url": "",
+            "eyebrow": "KHUSUS TOKO PANCING & RESELLER",
+            "description": "Harga grosir dan dukungan untuk mengembangkan usahamu.",
+            "title": "Tumbuh Bareng BAIT&STRIKE",
+            "button_label": "DAFTAR JADI MITRA",
+            "link": "/wholesale-signup?sp_menu=wholesale-signup",
+            "mobile_only": true
+          }
+        },
         "best_0_0": {
           "type": "best_sku",
           "settings": {
@@ -254,6 +268,7 @@
       "block_order": [
         "promo_1",
         "promo_2",
+        "promo_3",
         "best_0_0",
         "best_0_1",
         "best_0_2",
