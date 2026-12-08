@@ -44,7 +44,8 @@
             "description": "Harga grosir dan dukungan untuk mengembangkan usahamu.",
             "title": "Tumbuh Bareng BAIT&STRIKE",
             "button_label": "DAFTAR JADI MITRA",
-            "link": "/wholesale-signup?sp_menu=wholesale-signup"
+            "link": "/wholesale-signup?sp_menu=wholesale-signup",
+            "mobile_only": true
           }
         },
 "best_0_0": {
