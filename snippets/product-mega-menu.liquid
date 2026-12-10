@@ -51,7 +51,8 @@
           {% if child.links != blank %}
             <div class="product-category-sublinks">
               {% for grand in child.links %}
-                <div><a class="product-category-subheading" href="{{ grand.url }}">{{ grand.title | escape }}</a>{% if grand.links != blank %}<ul role="list">{% for great_grand in grand.links %}<li><a href="{{ great_grand.url }}">{{ great_grand.title | escape }}</a></li>{% endfor %}</ul>{% endif %}</div>
+                {% assign grand_menu_url = grand.url %}{% assign grand_menu_title = grand.title | downcase %}{% if grand_menu_title contains "mn234" %}{% assign grand_menu_url = "/products/jemmy-minnow-trolling-mn234" %}{% endif %}
+                <div><a class="product-category-subheading" href="{{ grand_menu_url }}">{{ grand.title | escape }}</a>{% if grand.links != blank %}<ul role="list">{% for great_grand in grand.links %}{% assign great_grand_menu_url = great_grand.url %}{% assign great_grand_menu_title = great_grand.title | downcase %}{% if great_grand_menu_title contains "mn234" %}{% assign great_grand_menu_url = "/products/jemmy-minnow-trolling-mn234" %}{% endif %}<li><a href="{{ great_grand_menu_url }}">{{ great_grand.title | escape }}</a></li>{% endfor %}</ul>{% endif %}</div>
               {% endfor %}
             </div>
           {% else %}
