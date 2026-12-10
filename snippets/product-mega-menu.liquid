@@ -14,6 +14,8 @@
       <p class="product-category-label">Kategori produk</p>
       <ul class="product-category-list" role="list">
         {% for child in menu_link.links %}
+          {% assign child_menu_title = child.title | downcase %}
+          {% unless child_menu_title contains "mn234" %}
           {% case forloop.index %}
             {% when 1 %}{% assign category_image = 'category-rods-photo-v2.png' %}
             {% when 2 %}{% assign category_image = 'category-reel-photo-v2.png' %}
@@ -28,11 +30,14 @@
               <span>{{ child.title | escape }}</span>{% render 'icon', name: 'chevron' %}
             </a>
           </li>
+          {% endunless %}
         {% endfor %}
       </ul>
     </div>
     <div class="product-category-details" data-category-details>
       {% for child in menu_link.links %}
+        {% assign child_menu_title = child.title | downcase %}
+        {% unless child_menu_title contains "mn234" %}
         {% case forloop.index %}
           {% when 1 %}{% assign category_image = 'category-rods-photo-v2.png' %}
           {% when 2 %}{% assign category_image = 'category-reel-photo-v2.png' %}
@@ -51,10 +56,7 @@
           {% if child.links != blank %}
             <div class="product-category-sublinks">
               {% for grand in child.links %}
-                {% assign grand_menu_title = grand.title | downcase %}
-                {% unless grand_menu_title contains "mn234" %}
-                  <div><a class="product-category-subheading" href="{{ grand.url }}">{{ grand.title | escape }}</a>{% if grand.links != blank %}<ul role="list">{% for great_grand in grand.links %}{% assign great_grand_menu_title = great_grand.title | downcase %}{% unless great_grand_menu_title contains "mn234" %}<li><a href="{{ great_grand.url }}">{{ great_grand.title | escape }}</a></li>{% endunless %}{% endfor %}</ul>{% endif %}</div>
-                {% endunless %}
+                <div><a class="product-category-subheading" href="{{ grand.url }}">{{ grand.title | escape }}</a>{% if grand.links != blank %}<ul role="list">{% for great_grand in grand.links %}<li><a href="{{ great_grand.url }}">{{ great_grand.title | escape }}</a></li>{% endfor %}</ul>{% endif %}</div>
               {% endfor %}
             </div>
           {% else %}
@@ -66,6 +68,7 @@
             </div>
           {% endif %}
         </section>
+        {% endunless %}
       {% endfor %}
     </div>
   </div>
