@@ -15,7 +15,7 @@
         "sp_request_a_quote_rfq_add_product_to_quote_button_AdcexY": {
           "type": "shopify://apps/sp-request-a-quote-rfq/blocks/add-product-to-quote-button/019a3441-fea6-7e7b-ada9-3c4f6e8c5569",
           "settings": {
-            "button_text": "Add to Quote",
+            "button_text": "Tambah ke penawaran",
             "button_background_color": "#000000",
             "button_text_color": "#ffffff",
             "button_hover_background_color": "#333333",
@@ -41,7 +41,7 @@
           "type": "accordion",
           "settings": {
             "heading": "Pengiriman & pembayaran",
-            "text": "<p>Opsi pengiriman dan pembayaran tersedia di checkout. Biaya akhir mengikuti alamat tujuan dan pengaturan toko.</p>",
+            "text": "<p>Opsi pengiriman dan pembayaran tersedia di halaman pembayaran. Biaya akhir mengikuti alamat tujuan dan pengaturan toko.</p>",
             "page": ""
           }
         }

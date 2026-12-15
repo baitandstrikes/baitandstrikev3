@@ -16,7 +16,7 @@
           "type": "question",
           "settings": {
             "question": "Bagaimana cara membeli lewat website?",
-            "answer": "<p>Buka menu Product atau <a href=\"/collections/all\">lihat katalog</a>, lalu pilih produk, varian, dan jumlah. Jika opsi pembelian langsung tersedia, tambahkan ke keranjang dan lanjutkan ke checkout.</p>",
+            "answer": "<p>Buka menu Produk atau <a href=\"/collections/all\">lihat katalog</a>, lalu pilih produk, varian, dan jumlah. Jika opsi pembelian langsung tersedia, tambahkan ke keranjang dan lanjutkan ke halaman pembayaran.</p>",
             "topic": "pesanan"
           }
         },
@@ -24,7 +24,7 @@
           "type": "question",
           "settings": {
             "question": "Bagaimana cara meminta penawaran harga?",
-            "answer": "<p>Jika tombol <strong>Add to Quote</strong> tersedia di halaman produk, pilih varian dan jumlah lalu klik tombol tersebut. Buka <a href=\"/pages/quote-cart\">Quote Cart</a>, periksa daftar produk, lalu kirim permintaan penawaran melalui formulir yang tersedia.</p>",
+            "answer": "<p>Jika tombol <strong>Tambah ke penawaran</strong> tersedia di halaman produk, pilih varian dan jumlah lalu klik tombol tersebut. Buka <a href=\"/pages/quote-cart\">Keranjang penawaran</a>, periksa daftar produk, lalu kirim permintaan penawaran melalui formulir yang tersedia.</p>",
             "topic": "b2b"
           }
         },
@@ -48,7 +48,7 @@
           "type": "question",
           "settings": {
             "question": "Bagaimana cara membayar?",
-            "answer": "<p>Untuk pembelian langsung, gunakan opsi pembayaran yang tampil di checkout. Jika kamu meminta penawaran, ikuti instruksi pembayaran setelah penawaran dikonfirmasi oleh tim kami.</p>",
+            "answer": "<p>Untuk pembelian langsung, gunakan opsi pembayaran yang tampil di halaman pembayaran. Jika kamu meminta penawaran, ikuti instruksi pembayaran setelah penawaran dikonfirmasi oleh tim kami.</p>",
             "topic": "pembayaran"
           }
         },
@@ -56,7 +56,7 @@
           "type": "question",
           "settings": {
             "question": "Bagaimana cara cek ongkir dan estimasi pengiriman?",
-            "answer": "<p>Untuk pembelian langsung, masukkan alamat tujuan di checkout untuk melihat opsi pengiriman yang tersedia. Untuk permintaan penawaran, sertakan tujuan pengiriman jika diminta agar tim kami bisa membantu menghitung ongkir dan estimasi.</p>",
+            "answer": "<p>Untuk pembelian langsung, masukkan alamat tujuan di halaman pembayaran untuk melihat opsi pengiriman yang tersedia. Untuk permintaan penawaran, sertakan tujuan pengiriman jika diminta agar tim kami bisa membantu menghitung ongkir dan estimasi.</p>",
             "topic": "pengiriman"
           }
         },
@@ -88,7 +88,7 @@
           "type": "question",
           "settings": {
             "question": "Bagaimana cara mengajukan retur atau penukaran?",
-            "answer": "<p>Hubungi kami melalui halaman <a href=\"/pages/contact\">Contact</a> dan sertakan nomor pesanan, nama produk, serta kendalanya. Tim kami akan membantu mengecek ketentuan yang berlaku untuk pesananmu.</p>",
+            "answer": "<p>Hubungi kami melalui halaman <a href=\"/pages/contact\">Kontak</a> dan sertakan nomor pesanan, nama produk, serta kendalanya. Tim kami akan membantu mengecek ketentuan yang berlaku untuk pesananmu.</p>",
             "topic": "retur"
           }
         }

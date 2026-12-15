@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}">
+<html lang="id">
 <head>
 <link rel="manifest" href="{{ 'bns-web-app.json' | asset_url }}" crossorigin="anonymous">
 <link rel="apple-touch-icon" sizes="180x180" href="https://cdn.shopify.com/s/files/1/0838/8824/2905/files/bns-app-logo-512.png?v=1795592535&amp;width=180">
@@ -47,7 +47,7 @@
 {{ 'fishing-filters-mobile.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'bns.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'recently-viewed.js' | asset_url }}" defer="defer"></script>
-<script type="application/json" id="bns-config">{"bulkEmpty":{{ 'b2b.empty' | t | json }},"bulkInvalid":{{ 'b2b.invalid' | t | json }},"predictive":{{ routes.predictive_search_url | json }},"root":{{ routes.root_url | json }},"cart":{{ routes.cart_url | json }},"add":{{ routes.cart_add_url | append: '.js' | json }},"change":{{ routes.cart_change_url | append: '.js' | json }},"error":{{ 'general.error' | t | json }},"loading":{{ 'general.loading' | t | json }},"added":{{ 'cart.added' | t | json }},"viewCart":{% if request.locale.iso_code == 'id' %}"Lihat keranjang"{% else %}"View cart"{% endif %},"copied":{{ 'general.copied' | t | json }},"deleteConfirm":{{ 'customer.delete_confirm' | t | json }},{% capture bns_money_sample %}{% render 'money-without-cents', amount: 123456700 %}{% endcapture %}"money":{{ bns_money_sample | json }}}</script>
+<script type="application/json" id="bns-config">{"bulkEmpty":{{ 'b2b.empty' | t | json }},"bulkInvalid":{{ 'b2b.invalid' | t | json }},"predictive":{{ routes.predictive_search_url | json }},"root":{{ routes.root_url | json }},"cart":{{ routes.cart_url | json }},"add":{{ routes.cart_add_url | append: '.js' | json }},"change":{{ routes.cart_change_url | append: '.js' | json }},"error":{{ 'general.error' | t | json }},"loading":{{ 'general.loading' | t | json }},"added":{{ 'cart.added' | t | json }},"viewCart":{{ 'cart.view' | t | json }},"copied":{{ 'general.copied' | t | json }},"deleteConfirm":{{ 'customer.delete_confirm' | t | json }},{% capture bns_money_sample %}{% render 'money-without-cents', amount: 123456700 %}{% endcapture %}"money":{{ bns_money_sample | json }}}</script>
 <script src="{{ 'discovery.js' | asset_url }}" defer></script>
 <script src="{{ 'bulk-order.js' | asset_url }}" defer></script>
 <script type="application/json" id="fishing-discovery-labels">{"grid_view":{{ 'discovery.grid_view' | t | json }},"one_column":{{ 'discovery.one_column' | t | json }},"two_columns":{{ 'discovery.two_columns' | t | json }},"filter":{{ 'discovery.filter' | t | json }},"close":{{ 'discovery.close' | t | json }},"show_results":{{ 'discovery.show_results' | t | json }},"remove_filter":{{ 'discovery.remove_filter' | t | json }},"active_filters":{{ 'discovery.active_filters' | t | json }},"specifications":{{ 'discovery.specifications' | t | json }},"other_options":{{ 'discovery.other_options' | t | json }},"action":{{ 'tools.action' | t | json }},"line_weight":{{ 'tools.line_weight' | t | json }},"pe":{{ 'tools.pe' | t | json }},"ratio":{{ 'tools.ratio' | t | json }},"drag":{{ 'tools.drag' | t | json }},"diameter":{{ 'tools.diameter' | t | json }},"size":{{ 'tools.size' | t | json }},"length":{{ 'discovery.length' | t | json }},"weight":{{ 'discovery.weight' | t | json }},"brand":{{ 'discovery.brand' | t | json }},"hint":{{ 'discovery.filter_hint' | t | json }},"loading":{{ 'discovery.loading' | t | json }},"error":{{ 'discovery.load_error' | t | json }},"all":{{ 'discovery.all' | t | json }},"reset":{{ 'discovery.reset' | t | json }},"results":{{ 'discovery.results' | t: count: 'COUNT' | json }},"empty":{{ 'discovery.empty' | t | json }},"previous":{{ 'discovery.previous' | t | json }},"next":{{ 'discovery.next' | t | json }}}</script>
@@ -100,17 +100,17 @@
 
 <nav class="mobile-bottom-nav" aria-label="Navigasi utama">
   <a class="mobile-bottom-nav__link" href="{{ routes.root_url }}"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Beranda</span>
   </a>
   <a class="mobile-bottom-nav__link" href="{{ routes.all_products_collection_url }}"{% if request.page_type == 'collection' %} aria-current="page"{% endif %}>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M8 12h8"/></svg><span>Products</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M8 12h8"/></svg><span>Produk</span>
   </a>
-  <a class="mobile-bottom-nav__link" href="{{ pages['quote-cart'].url | default: '/pages/quote-cart' | escape }}"{% if request.page_type == "page" and page.handle == "quote-cart" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-3-6 3z"/><path d="M9 8h6M9 12h6"/></svg><span>Quotation</span></a>
+  <a class="mobile-bottom-nav__link" href="{{ pages['quote-cart'].url | default: '/pages/quote-cart' | escape }}"{% if request.page_type == "page" and page.handle == "quote-cart" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-3-6 3z"/><path d="M9 8h6M9 12h6"/></svg><span>Penawaran</span></a>
   <a class="mobile-bottom-nav__link" href="{{ routes.root_url }}#shop-by-brand">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20.6 13.4-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1"/></svg><span>Brands</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20.6 13.4-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1"/></svg><span>Merek</span>
   </a>
   <a class="mobile-bottom-nav__link" href="{{ routes.account_url }}"{% if request.page_type contains 'customers' %} aria-current="page"{% endif %}>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>My account</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Akun saya</span>
   </a>
 </nav>
 </body></html>

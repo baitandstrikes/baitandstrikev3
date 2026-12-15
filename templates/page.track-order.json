@@ -12,8 +12,8 @@
     "quotation": {
       "type": "quotation-request",
       "settings": {
-        "heading": "Online Quotation",
-        "intro": "Review produk dan jumlah, lalu kirim permintaan penawaran kepada tim kami.",
+        "heading": "Penawaran online",
+        "intro": "Periksa produk dan jumlah, lalu kirim permintaan penawaran kepada tim kami.",
         "endpoint": "",
         "turnstile_site_key": ""
       }

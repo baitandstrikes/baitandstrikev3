@@ -9,9 +9,19 @@
  */
 {
   "customer_access": {
+    "dialog_intro": "Masuk ke akun pelanggan atau ajukan kemitraan grosir.",
     "orders": "Akun & pesanan",
-    "dialog_intro": "Masuk ke akun pelanggan atau ajukan kemitraan wholesale.",
-    "login_button": "Masuk ke akun"
+    "login_eyebrow": "AKUN PELANGGAN",
+    "login_title": "Masuk ke akun Bait & Strike",
+    "login_intro": "Masuk dengan email yang terdaftar. Shopify akan mengirim kode verifikasi sekali pakai, jadi kamu tidak perlu kata sandi.",
+    "login_button": "Masuk ke akun",
+    "login_note": "Belum punya akun pelanggan? Masukkan email di halaman Shopify untuk membuat akun. Untuk harga dan layanan mitra, ajukan pendaftaran kemitraan grosir.",
+    "register_eyebrow": "AKUN PELANGGAN",
+    "register_title": "Buat akun Bait & Strike",
+    "register_intro": "Akun pelanggan dibuat melalui halaman masuk Shopify. Gunakan email aktif dan ikuti instruksi kode verifikasi. Kamu tidak perlu membuat kata sandi.",
+    "register_button": "Lanjutkan untuk membuat akun",
+    "register_note": "Pendaftaran akun pelanggan terpisah dari pendaftaran mitra grosir. Pengajuan kemitraan akan ditinjau tim kami.",
+    "wholesale_link": "Daftar sebagai mitra grosir"
   },
   "general": {
     "skip": "Lewati ke konten",
@@ -93,17 +103,18 @@
   "cart": {
     "empty": "Keranjang masih kosong",
     "subtotal": "Subtotal",
-    "checkout": "Checkout",
+    "checkout": "Lanjut ke pembayaran",
     "note": "Catatan pesanan",
     "remove": "Hapus",
     "update": "Perbarui keranjang",
-    "taxes": "Pajak, ongkir, dan diskon akhir dihitung saat checkout.",
+    "taxes": "Pajak, ongkir, dan diskon akhir dihitung saat pembayaran.",
     "added": "Produk ditambahkan ke keranjang",
     "count": "{{ count }} produk",
     "title": "Keranjang belanja",
     "discounts": "Diskon",
     "unit_price": "Harga satuan",
-    "total": "Total"
+    "total": "Total",
+    "view": "Lihat keranjang"
   },
   "customer": {
     "first_name": "Nama depan",
@@ -195,7 +206,7 @@
     "two_columns": "2 produk per baris"
   },
   "tools": {
-    "wishlist": "Wishlist",
+    "wishlist": "Daftar favorit",
     "compare": "Bandingkan",
     "save": "Simpan",
     "saved": "Tersimpan",
@@ -204,7 +215,7 @@
     "loading": "Memuat data produk terbaru…",
     "error": "Sebagian produk belum dapat dimuat. Coba lagi untuk memperbarui data.",
     "retry": "Coba lagi",
-    "limit": "Bandingkan maksimal 3 produk. Wishlist maksimal 100 item.",
+    "limit": "Bandingkan maksimal 3 produk. Daftar favorit maksimal 100 produk.",
     "compare_hint": "Pilih 2–3 produk dan varian untuk dibandingkan. Spesifikasi mengikuti data produk yang tersedia.",
     "variant": "Varian",
     "brand": "Merek",
@@ -229,7 +240,7 @@
     "category": "Kategori",
     "rod": "Joran",
     "reel": "Reel",
-    "line": "Line",
+    "line": "Senar",
     "other": "Lainnya",
     "menu": "Perlengkapan tersimpan dan grosir",
     "view_gear": "Lihat perlengkapan",
@@ -287,7 +298,7 @@
     "privacy_note": "Saya menyetujui penggunaan data ini untuk memproses pendaftaran kemitraan dan telah membaca",
     "privacy_policy": "Kebijakan Privasi",
     "submit": "Kirim pengajuan",
-    "wholesale_link": "Daftar sebagai mitra wholesale",
+    "wholesale_link": "Daftar sebagai mitra grosir",
     "sending": "Sedang mengirim...",
     "email_sent": "Kode verifikasi sudah dikirim. Periksa email kamu.",
     "error": "Belum berhasil memproses permintaan. Periksa koneksi lalu coba lagi.",
@@ -302,20 +313,5 @@
     "complete_message": "Email terverifikasi. Pengajuan kemitraanmu sedang menunggu peninjauan tim Bait & Strike.",
     "code_error": "Kode tidak valid atau sudah kedaluwarsa. Periksa email lalu coba lagi.",
     "resent": "Kode verifikasi baru sudah dikirim."
-  },
-  "customer_access": {
-    "dialog_intro": "Masuk ke akun pelanggan atau ajukan kemitraan wholesale.",
-    "orders": "Akun & pesanan",
-    "login_eyebrow": "AKUN PELANGGAN",
-    "login_title": "Masuk ke akun Bait & Strike",
-    "login_intro": "Masuk dengan email yang terdaftar. Shopify akan mengirim kode verifikasi sekali pakai, jadi kamu tidak perlu kata sandi.",
-    "login_button": "Masuk ke akun",
-    "login_note": "Belum punya akun pelanggan? Masukkan email di halaman Shopify untuk membuat akun. Untuk harga dan layanan mitra, ajukan pendaftaran wholesale.",
-    "register_eyebrow": "AKUN PELANGGAN",
-    "register_title": "Buat akun Bait & Strike",
-    "register_intro": "Akun pelanggan dibuat melalui login Shopify. Gunakan email aktif dan ikuti instruksi kode verifikasi; kamu tidak perlu membuat kata sandi.",
-    "register_button": "Lanjutkan untuk membuat akun",
-    "register_note": "Pendaftaran akun pelanggan berbeda dari pendaftaran mitra wholesale. Pengajuan kemitraan akan ditinjau tim kami.",
-    "wholesale_link": "Daftar sebagai mitra wholesale"
   }
 }

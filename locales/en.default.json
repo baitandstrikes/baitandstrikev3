@@ -9,9 +9,19 @@
  */
 {
   "customer_access": {
-    "orders": "Account & orders",
-    "dialog_intro": "Sign in to your customer account or apply for a wholesale partnership.",
-    "login_button": "Sign in to your account"
+    "dialog_intro": "Masuk ke akun pelanggan atau ajukan kemitraan grosir.",
+    "orders": "Akun & pesanan",
+    "login_eyebrow": "AKUN PELANGGAN",
+    "login_title": "Masuk ke akun Bait & Strike",
+    "login_intro": "Masuk dengan email yang terdaftar. Shopify akan mengirim kode verifikasi sekali pakai, jadi kamu tidak perlu kata sandi.",
+    "login_button": "Masuk ke akun",
+    "login_note": "Belum punya akun pelanggan? Masukkan email di halaman Shopify untuk membuat akun. Untuk harga dan layanan mitra, ajukan pendaftaran kemitraan grosir.",
+    "register_eyebrow": "AKUN PELANGGAN",
+    "register_title": "Buat akun Bait & Strike",
+    "register_intro": "Akun pelanggan dibuat melalui halaman masuk Shopify. Gunakan email aktif dan ikuti instruksi kode verifikasi. Kamu tidak perlu membuat kata sandi.",
+    "register_button": "Lanjutkan untuk membuat akun",
+    "register_note": "Pendaftaran akun pelanggan terpisah dari pendaftaran mitra grosir. Pengajuan kemitraan akan ditinjau tim kami.",
+    "wholesale_link": "Daftar sebagai mitra grosir"
   },
   "general": {
     "skip": "Lewati ke konten",
@@ -93,17 +103,18 @@
   "cart": {
     "empty": "Keranjang masih kosong",
     "subtotal": "Subtotal",
-    "checkout": "Checkout",
+    "checkout": "Lanjut ke pembayaran",
     "note": "Catatan pesanan",
     "remove": "Hapus",
     "update": "Perbarui keranjang",
-    "taxes": "Pajak, ongkir, dan diskon akhir dihitung saat checkout.",
+    "taxes": "Pajak, ongkir, dan diskon akhir dihitung saat pembayaran.",
     "added": "Produk ditambahkan ke keranjang",
     "count": "{{ count }} produk",
     "title": "Keranjang belanja",
     "discounts": "Diskon",
     "unit_price": "Harga satuan",
-    "total": "Total"
+    "total": "Total",
+    "view": "Lihat keranjang"
   },
   "customer": {
     "first_name": "Nama depan",
@@ -190,12 +201,12 @@
     "active_filters": "Filter terpilih",
     "specifications": "Spesifikasi",
     "other_options": "Model dan pilihan lainnya",
-    "grid_view": "Product layout",
-    "one_column": "1 product per row",
-    "two_columns": "2 products per row"
+    "grid_view": "Tampilan produk",
+    "one_column": "1 produk per baris",
+    "two_columns": "2 produk per baris"
   },
   "tools": {
-    "wishlist": "Wishlist",
+    "wishlist": "Daftar favorit",
     "compare": "Bandingkan",
     "save": "Simpan",
     "saved": "Tersimpan",
@@ -204,7 +215,7 @@
     "loading": "Memuat data produk terbaru…",
     "error": "Sebagian produk belum dapat dimuat. Coba lagi untuk memperbarui data.",
     "retry": "Coba lagi",
-    "limit": "Bandingkan maksimal 3 produk. Wishlist maksimal 100 item.",
+    "limit": "Bandingkan maksimal 3 produk. Daftar favorit maksimal 100 produk.",
     "compare_hint": "Pilih 2–3 produk dan varian untuk dibandingkan. Spesifikasi mengikuti data produk yang tersedia.",
     "variant": "Varian",
     "brand": "Merek",
@@ -229,69 +240,78 @@
     "category": "Kategori",
     "rod": "Joran",
     "reel": "Reel",
-    "line": "Line",
+    "line": "Senar",
     "other": "Lainnya",
     "menu": "Perlengkapan tersimpan dan grosir",
     "view_gear": "Lihat perlengkapan",
     "view_price": "Lihat harga varian",
-    "open_guide": "Open guide: {{ title }}",
-    "close_guide": "Close guide"
+    "open_guide": "Buka panduan: {{ title }}",
+    "close_guide": "Tutup panduan"
   },
   "wholesale_registration": {
-    "eyebrow": "BNS PARTNER PROGRAM",
-    "title": "Register as a Bait & Strike partner",
-    "intro": "Share your business details below. Our team will review your application and contact you after we receive it.",
-    "endpoint_missing_title": "Registration is being prepared",
-    "endpoint_missing": "This form is not connected to the application system yet. In the meantime, contact our team through the",
-    "contact_link": "Contact page",
-    "required_note": "Fields marked * are required.",
-    "business_name": "Business name",
-    "contact_name": "Owner / contact name",
-    "email": "Active email address",
-    "phone": "WhatsApp / phone number",
-    "business_type": "Business type",
-    "business_type_placeholder": "Choose a business type",
-    "business_type_physical": "Fishing tackle shop",
-    "business_type_online": "Online store",
+    "eyebrow": "PROGRAM KEMITRAAN BNS",
+    "title": "Daftar sebagai mitra Bait & Strike",
+    "intro": "Isi data usaha di bawah ini. Tim kami akan meninjau pengajuan dan menghubungi kamu setelah data diterima.",
+    "endpoint_missing_title": "Pendaftaran sedang disiapkan",
+    "endpoint_missing": "Form ini belum terhubung ke sistem pengajuan. Untuk sementara, hubungi tim kami melalui halaman",
+    "contact_link": "Kontak",
+    "required_note": "Kolom bertanda * wajib diisi.",
+    "business_name": "Nama usaha",
+    "contact_name": "Nama pemilik / kontak",
+    "email": "Email aktif",
+    "phone": "Nomor WhatsApp / telepon",
+    "business_type": "Jenis usaha",
+    "business_type_placeholder": "Pilih jenis usaha",
+    "business_type_physical": "Toko pancing fisik",
+    "business_type_online": "Toko online",
     "business_type_reseller": "Reseller",
-    "business_type_marketplace": "Marketplace seller",
-    "business_type_other": "Other",
-    "address": "Business address",
-    "city": "City / regency",
-    "store_url": "Store / marketplace link (optional)",
-    "purchase_estimate": "Estimated monthly purchases (optional)",
-    "privacy_note": "I agree to the use of this information to review my wholesale application and have read the",
-    "privacy_policy": "Privacy Policy",
-    "submit": "Submit application",
-    "wholesale_link": "Apply for wholesale partnership",
-    "sending": "Sending...",
-    "email_sent": "A verification code has been sent. Check your email.",
-    "error": "We could not process that request. Check your connection and try again.",
-    "verify_title": "Verify your email",
-    "verify_intro": "Enter the 6-digit code we sent to",
-    "verification_code": "Verification code",
-    "verify": "Verify email",
-    "verifying": "Checking code...",
-    "resend_code": "Resend code",
-    "edit_details": "Edit details",
-    "complete_title": "Application submitted",
-    "complete_message": "Your email is verified. The wholesale application is waiting for review by the Bait & Strike team.",
-    "code_error": "That code is invalid or expired. Check your email and try again.",
-    "resent": "A new verification code has been sent."
+    "business_type_marketplace": "Penjual marketplace",
+    "business_type_other": "Lainnya",
+    "address": "Alamat usaha",
+    "city": "Kota / kabupaten",
+    "store_url": "Tautan toko / marketplace (opsional)",
+    "purchase_estimate": "Perkiraan pembelian per bulan (opsional)",
+    "privacy_note": "Saya menyetujui penggunaan data ini untuk memproses pendaftaran kemitraan dan telah membaca",
+    "privacy_policy": "Kebijakan Privasi",
+    "submit": "Kirim pengajuan",
+    "wholesale_link": "Daftar sebagai mitra grosir",
+    "sending": "Sedang mengirim...",
+    "email_sent": "Kode verifikasi sudah dikirim. Periksa email kamu.",
+    "error": "Belum berhasil memproses permintaan. Periksa koneksi lalu coba lagi.",
+    "verify_title": "Verifikasi email",
+    "verify_intro": "Masukkan kode 6 digit yang kami kirim ke",
+    "verification_code": "Kode verifikasi",
+    "verify": "Verifikasi email",
+    "verifying": "Memeriksa kode...",
+    "resend_code": "Kirim ulang kode",
+    "edit_details": "Ubah data",
+    "complete_title": "Pengajuan berhasil dikirim",
+    "complete_message": "Email terverifikasi. Pengajuan kemitraanmu sedang menunggu peninjauan tim Bait & Strike.",
+    "code_error": "Kode tidak valid atau sudah kedaluwarsa. Periksa email lalu coba lagi.",
+    "resent": "Kode verifikasi baru sudah dikirim."
   },
-  "customer_access": {
-    "dialog_intro": "Sign in to your customer account or apply for a wholesale partnership.",
-    "orders": "Account & orders",
-    "login_eyebrow": "CUSTOMER ACCOUNT",
-    "login_title": "Sign in to Bait & Strike",
-    "login_intro": "Sign in with your email. Shopify will send a one-time verification code, so you do not need a password.",
-    "login_button": "Sign in to your account",
-    "login_note": "New to Bait & Strike? Enter your email on Shopify to create a customer account. Apply for wholesale to access partner pricing and services.",
-    "register_eyebrow": "CUSTOMER ACCOUNT",
-    "register_title": "Create a Bait & Strike account",
-    "register_intro": "Customer accounts are created through Shopify sign-in. Use an active email and follow the verification-code steps; no password is needed.",
-    "register_button": "Continue to create an account",
-    "register_note": "A customer account is separate from a wholesale partnership application. Our team reviews wholesale applications.",
-    "wholesale_link": "Apply for wholesale partnership"
+  "shopify": {
+    "checkout": {
+      "local_pickup": {
+        "stock_details": {
+          "in_stock": "Tersedia"
+        }
+      },
+      "split_delivery": {
+        "delivery_updated_toast": {
+          "shipping_only": "Pengiriman Anda telah diperbarui. {{shipping}}",
+          "removal_only": "Pengiriman Anda telah diperbarui. {{removal}}",
+          "shipping_and_removal": "Pengiriman Anda telah diperbarui. {{shipping}} {{removal}}",
+          "shipping": {
+            "one": "{{count}} item telah dipindahkan ke pengiriman.",
+            "other": "{{count}} item telah dipindahkan ke pengiriman."
+          },
+          "removal": {
+            "one": "{{count}} item telah dihapus.",
+            "other": "{{count}} item telah dihapus."
+          }
+        }
+      }
+    }
   }
 }
