@@ -56,7 +56,7 @@ const afterCartAdd = async (form) => {
  try { await refreshCart(); openDialog(document.getElementById('CartDrawer')); toast(config.added); }
  catch { window.location.assign(config.cart); }
 };
-const errorText = (data) => typeof data.description === 'string' ? data.description : typeof data.message === 'string' ? data.message : config.error;
+const errorText = () => config.error;
 const request = async (url, options = {}) => {
  const response = await fetch(url, { credentials: 'same-origin', ...options });
  let data; try { data = await response.json(); } catch { throw new Error(config.error); }

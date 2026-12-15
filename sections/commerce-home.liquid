@@ -69,7 +69,7 @@
                       <p class="commerce-product__vendor">{{ variant.title | escape }}</p>
                     {% endunless %}
                     <p class="commerce-product__price">{% render 'money-without-cents', amount: variant.price %}</p>
-                    <p class="commerce-stock">Ready Stock</p>
+                    <p class="commerce-stock">Stok tersedia</p>
                   </div>
                 </article>
               {% endif %}
@@ -82,7 +82,7 @@
             {% assign home_stock_count = 0 %}{% assign home_stock_tracked = true %}{% for inventory_variant in product.variants %}{% if inventory_variant.inventory_management == blank %}{% assign home_stock_tracked = false %}{% break %}{% endif %}{% if inventory_variant.inventory_quantity > 0 %}{% assign home_stock_count = home_stock_count | plus: inventory_variant.inventory_quantity %}{% endif %}{% endfor %}{% capture listing_card_attributes %}{% render 'listing-card-attributes', product: product, base_class: 'commerce-product' %}{% endcapture %}
             <article {{ listing_card_attributes }}>
               <a href="{{ product.url }}" class="commerce-product__image">{% if product.featured_image %}{{ product.featured_image | image_url: width: 360 | image_tag: loading: 'lazy', widths: '120, 240, 360', sizes: '150px', alt: product.title }}{% else %}<img src="{{ 'category-2.svg' | asset_url }}" width="160" height="160" alt="">{% endif %}</a>
-              <div><p class="commerce-product__vendor">{{ product.vendor | escape }}</p><h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3><p class="commerce-product__price">{% render 'money-without-cents', amount: product.price %}</p><p class="commerce-stock{% unless product.available %} is-out{% endunless %}">{% if product.available %}{% if home_stock_tracked %}Stok: {{ home_stock_count }}{% else %}Ready Stock{% endif %}{% else %}Stok Habis{% endif %}</p></div>
+              <div><p class="commerce-product__vendor">{{ product.vendor | escape }}</p><h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3><p class="commerce-product__price">{% render 'money-without-cents', amount: product.price %}</p><p class="commerce-stock{% unless product.available %} is-out{% endunless %}">{% if product.available %}{% if home_stock_tracked %}Stok: {{ home_stock_count }}{% else %}Stok tersedia{% endif %}{% else %}Stok Habis{% endif %}</p></div>
             </article>
             {% endif %}
           {% else %}<p>Produk akan tampil setelah koleksi dipilih.</p>{% endfor %}
@@ -115,7 +115,7 @@ body.page-index .site-header.is-transparent,body.page-index .site-header.is-tran
     {"type":"collection","id":"collection","label":"Koleksi product highlight"},
     {"type":"product_list","id":"featured_products","label":"Pilih produk satu per satu","info":"Jika dipilih, produk ini akan menggantikan daftar handle atau koleksi.","limit":12},
     {"type":"textarea","id":"product_handles","label":"Handle produk pilihan (pisahkan dengan koma)","info":"Kosongkan untuk menggunakan produk dari koleksi di atas."},
-    {"type":"text","id":"heading","label":"Judul produk","default":"Product Highlight"},
+    {"type":"text","id":"heading","label":"Judul produk","default":"Produk Unggulan"},
     {"type":"range","id":"limit","label":"Jumlah produk","min":4,"max":12,"step":1,"default":4}
   ],
   "max_blocks": 27,

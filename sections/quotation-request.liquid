@@ -5,14 +5,14 @@
   data-currency="{{ cart.currency.iso_code | default: shop.currency }}">
   <div class="bns-quote__wrap">
     <div class="bns-quote__search" data-quote-search>
-      <label for="BnsQuoteSearch-{{ section.id }}">Cari produk untuk quotation</label>
+      <label for="BnsQuoteSearch-{{ section.id }}">Cari produk untuk penawaran</label>
       <input id="BnsQuoteSearch-{{ section.id }}" type="search" autocomplete="off" placeholder="Cari nama produk, merek, atau SKU…" data-quote-search-input>
       <div class="bns-quote__results" data-quote-search-results role="listbox" aria-label="Hasil pencarian produk"></div>
       <div class="bns-quote__variant-picker" data-quote-variant-picker hidden></div>
       <p class="bns-quote__search-status" data-quote-search-status role="status" aria-live="polite"></p>
     </div>
     <header class="bns-quote__header">
-      <div><p class="bns-quote__eyebrow">BAIT&amp;STRIKE</p><h2>{{ section.settings.heading | default: 'Quotation untuk Bisnis' | escape }}</h2>
+      <div><p class="bns-quote__eyebrow">BAIT&amp;STRIKE</p><h2>{{ section.settings.heading | default: 'Penawaran untuk Bisnis' | escape }}</h2>
       <p>{{ section.settings.intro | default: 'Cari produk yang kamu butuhkan, pilih varian dan jumlah, lalu kirim permintaan penawaran ke tim BAIT&amp;STRIKE.' | escape }}</p></div>
     </header>
     {% if product %}
@@ -27,7 +27,7 @@
         <tbody data-quote-items></tbody>
       </table>
     </div>
-    <p class="bns-quote__empty" data-quote-empty>Keranjang quotation masih kosong.</p>
+    <p class="bns-quote__empty" data-quote-empty>Keranjang penawaran masih kosong.</p>
     <div class="bns-quote__details">
       <form class="bns-quote__form" data-quote-form>
         <div class="bns-quote__panel">
@@ -51,9 +51,9 @@
           </div>
         </div>
         <label class="bns-quote__notes">Catatan / kebutuhan khusus<textarea name="notes" rows="5" maxlength="2000" placeholder="Tambahkan komentar atau kebutuhan Anda…"></textarea></label>
-        <div class="bns-quote__summary"><span>Total harga acuan</span><strong data-quote-total>Rp0</strong><small>Harga quotation final akan dikonfirmasi tim BAIT&amp;STRIKE setelah permintaan ditinjau.</small></div>
+        <div class="bns-quote__summary"><span>Total harga acuan</span><strong data-quote-total>Rp0</strong><small>Harga penawaran akhir akan dikonfirmasi tim BAIT&amp;STRIKE setelah permintaan ditinjau.</small></div>
         <div class="bns-quote__verification"><div class="cf-turnstile" data-sitekey="{{ section.settings.turnstile_site_key | default: '0x4AAAAAAF81atbl4RCbQG5q' | escape }}"></div></div>
-        <button class="bns-quote__submit" type="submit">Kirim permintaan quotation</button>
+        <button class="bns-quote__submit" type="submit">Kirim permintaan penawaran</button>
         <p class="bns-quote__status" role="status" aria-live="polite" data-quote-status></p>
       </form>
     </div>
@@ -144,7 +144,7 @@
   const appendItem = item => {
     const existing=cart.find(x=>String(x.variantId)===item.variantId);
     if(existing) existing.quantity=Math.min(999,existing.quantity+item.quantity); else cart.push(item);
-    save();render();status.textContent='Produk ditambahkan ke keranjang quotation.';
+    save();render();status.textContent='Produk ditambahkan ke keranjang penawaran.';
   };
   if (!cart.length && productEl) {
     const p=JSON.parse(productEl.textContent);
@@ -196,8 +196,8 @@
       variantPicker.replaceChildren(); variantPicker.hidden=false;
       const label=document.createElement('label');label.textContent='Pilih varian';
       const select=document.createElement('select');select.setAttribute('aria-label','Pilih varian produk');
-      (p.variants||[]).forEach(v=>{const o=document.createElement('option');o.value=String(v.id);o.textContent=`${v.title==='Default Title'?'Default':v.title} — ${money(Number(v.price||0))}`;select.append(o);});label.append(select);variantPicker.append(label);
-      const add=document.createElement('button');add.type='button';add.className='bns-quote__search-add';add.textContent='+ Tambah ke quotation';
+      (p.variants||[]).forEach(v=>{const o=document.createElement('option');o.value=String(v.id);o.textContent=`${v.title==='Default Title'?'Standar':v.title} — ${money(Number(v.price||0))}`;select.append(o);});label.append(select);variantPicker.append(label);
+      const add=document.createElement('button');add.type='button';add.className='bns-quote__search-add';add.textContent='+ Tambah ke penawaran';
       add.addEventListener('click',()=>{const v=p.variants.find(x=>String(x.id)===select.value);if(!v)return;appendItem(itemFromProduct(p,v));if(searchStatus)searchStatus.textContent=`${p.title} ditambahkan.`;});variantPicker.append(add);
       if(searchStatus)searchStatus.textContent='Pilih varian produk.';
     } catch(error) { if(searchStatus)searchStatus.textContent=error.message||'Varian produk gagal dimuat.'; }
@@ -228,10 +228,10 @@
         firstName:f.firstName,lastName:f.lastName,email:f.email,phone:f.phone,company:f.company,country:f.country,address:f.address,city:f.city,region:f.region,postalCode:f.postalCode,notes:f.notes,turnstileToken:token,
         items:cart.map(x=>({productId:x.productId,variantId:x.variantId,title:x.title,variantTitle:x.variantTitle,sku:x.sku,handle:x.handle,image:x.image,quantity:x.quantity,unitPriceMinor:x.unitPriceMinor,requestedUnitPriceMinor:x.requestedUnitPriceMinor}))
       })});
-      const result=await res.json();if(!res.ok||!result.ok)throw new Error(result.error||'Request failed');
-      localStorage.removeItem(storageKey);cart=[];render();form.reset();status.textContent='Permintaan quotation '+result.quote.id+' berhasil dikirim dan menunggu peninjauan tim kami.';
+      const result=await res.json();if(!res.ok||!result.ok)throw new Error('Permintaan belum dapat dikirim. Coba lagi.');
+      localStorage.removeItem(storageKey);cart=[];render();form.reset();status.textContent='Permintaan penawaran '+result.quote.id+' berhasil dikirim dan menunggu peninjauan tim kami.';
       if(window.turnstile)window.turnstile.reset();
-    }catch(error){status.textContent=error.message||'Permintaan belum dapat dikirim. Coba lagi.';if(window.turnstile)window.turnstile.reset();}
+    }catch(error){status.textContent='Permintaan belum dapat dikirim. Coba lagi.';if(window.turnstile)window.turnstile.reset();}
     finally{button.disabled=false;}
   });
 })();
@@ -240,8 +240,8 @@
 {
   "name": "BNS Quote Cart (Staging)",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Quote Cart" },
-    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Review produk dan jumlah, lalu kirim permintaan penawaran kepada tim kami." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Keranjang penawaran" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Periksa produk dan jumlah, lalu kirim permintaan penawaran kepada tim kami." },
     { "type": "url", "id": "endpoint", "label": "Quotation Worker endpoint" },
     { "type": "text", "id": "turnstile_site_key", "label": "Turnstile site key" }
   ],

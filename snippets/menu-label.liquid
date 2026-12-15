@@ -1,0 +1,19 @@
+{%- comment -%}
+Translate only known navigation labels. Unknown labels, including brands and product names, stay unchanged.
+{%- endcomment -%}
+{%- assign label_key = title | strip | downcase -%}
+{%- case label_key -%}
+  {%- when 'home' -%}Beranda
+  {%- when 'product', 'products', 'catalog' -%}Produk
+  {%- when 'new arrivals', 'new arrival' -%}Produk baru
+  {%- when 'brands' -%}Merek
+  {%- when 'fishing rods' -%}Joran pancing
+  {%- when 'fishing line' -%}Senar pancing
+  {%- when 'fishing bait' -%}Umpan pancing
+  {%- when 'hook', 'hooks' -%}Kail
+  {%- when 'accessories' -%}Aksesori
+  {%- when 'online quotation', 'quote cart' -%}Keranjang penawaran
+  {%- when 'my account' -%}Akun saya
+  {%- when 'contact' -%}Kontak
+  {%- else -%}{{ title | escape }}
+{%- endcase -%}

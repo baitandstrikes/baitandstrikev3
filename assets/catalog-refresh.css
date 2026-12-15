@@ -461,7 +461,7 @@
 }
 
 #mp-rfq-widget-root .mprfq-show-desktop [aria-label="Open quotes"]::after {
-  content: "Online Quotation" / "";
+  content: "Penawaran online" / "";
   font-size: 13px;
   font-weight: 700;
   line-height: 1.2;

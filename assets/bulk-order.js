@@ -32,7 +32,7 @@
     try {
       const response = await fetch(config.add, {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify({items})});
       const data = await response.json();
-      if (!response.ok) throw new Error(typeof data.description === 'string' ? data.description : config.error);
+      if (!response.ok) throw new Error(config.error);
       form.querySelectorAll('[data-bulk-quantity]').forEach(input => input.value = '0');
       document.dispatchEvent(new CustomEvent('bns:cart-refresh', { detail: { form } }));
     } catch (failure) {error.textContent = failure.message || config.error; error.hidden = false;}

@@ -32,7 +32,7 @@
           "settings": {
             "asset": "",
             "image_url": "https://cdn.shopify.com/s/files/1/0838/8824/2905/files/foto-jemmy-landscape.png?v=1794890520",
-            "eyebrow": "READY FOR YOUR NEXT TRIP",
+            "eyebrow": "SIAP UNTUK PERJALANAN PANCING BERIKUTNYA",
             "title": "Joran, reel, umpan dan aksesori dalam satu tempat",
             "button_label": "LIHAT PRODUK BARU",
             "link": "/collections/new-arrival"
@@ -43,7 +43,7 @@
           "settings": {
             "asset": "bns-store-hero.jpg",
             "image_url": "",
-            "eyebrow": "PILIHAN LENGKAP UNTUK ANGLER",
+            "eyebrow": "PILIHAN LENGKAP UNTUK PEMANCING",
             "title": "Temukan perlengkapan yang pas untuk setiap teknik memancing",
             "button_label": "JELAJAHI SEMUA PRODUK",
             "link": "/collections/all"
@@ -299,7 +299,7 @@
         "collection": "new-arrival",
         "featured_products": [],
         "product_handles": "",
-        "heading": "Best Seller",
+        "heading": "Paling laris",
         "limit": 4
       }
     },
@@ -320,7 +320,7 @@
         "featured_products": [],
         "product_handles": "",
         "eyebrow": "PRODUK PILIHAN BNS",
-        "title": "New Arrival",
+        "title": "Produk baru",
         "limit": 4
       }
     },
@@ -385,7 +385,7 @@
         "cat_line": {
           "type": "category",
           "settings": {
-            "title": "Fishing Line",
+            "title": "Senar pancing",
             "collection": "fishing-line",
             "featured_products": [],
             "asset": "category-line.png"
@@ -394,7 +394,7 @@
         "cat_hook": {
           "type": "category",
           "settings": {
-            "title": "Hook",
+            "title": "Kail",
             "collection": "hook",
             "featured_products": [],
             "asset": "category-hook.png"
@@ -517,7 +517,7 @@
       ],
       "settings": {
         "eyebrow": "",
-        "title": "Why Choose Us",
+        "title": "Mengapa memilih kami",
         "intro": ""
       }
     },
@@ -626,7 +626,7 @@
         "buy3": {
           "type": "buy_step",
           "settings": {
-            "title": "Checkout",
+            "title": "Pembayaran",
             "text": "Masukkan produk ke keranjang dan lanjutkan proses pemesanan."
           }
         },
@@ -906,7 +906,7 @@
       "type": "image-with-text",
       "disabled": true,
       "settings": {
-        "eyebrow": "BUILT FOR THE WATER",
+        "eyebrow": "SIAP MENEMANI DI PERAIRAN",
         "title": "Perlengkapan tepat. Petualangan lebih jauh.",
         "text": "<p>Lengkapi tackle box kamu dengan pilihan perlengkapan BAITANDSTRIKE.</p>",
         "button_label": "Tonton video",
@@ -932,7 +932,7 @@
             "eyebrow": "BAITANDSTRIKE",
             "title": "Temukan strike berikutnya.",
             "text": "",
-            "button_label": "JELAJAHI PRODUCT",
+            "button_label": "JELAJAHI PRODUK",
             "link": "",
             "alignment": "left",
             "image_url": "https://cdn.shopify.com/s/files/1/0837/1195/1076/files/DESAIN_STIKER_KACA-OFFLINE_STORE_BNS.png?v=1789183669"
@@ -942,7 +942,7 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/Gemini_Generated_Image_5uf86i5uf86i5uf8.jpg",
-            "eyebrow": "READY FOR YOUR NEXT TRIP",
+            "eyebrow": "SIAP UNTUK PERJALANAN PANCING BERIKUTNYA",
             "title": "Siap ke mana pun arus membawa.",
             "text": "",
             "button_label": "TEMUKAN PERLENGKAPAN",
@@ -969,7 +969,7 @@
       "type": "countdown-promo",
       "disabled": true,
       "settings": {
-        "title": "Flash Sale !",
+        "title": "Promo kilat!",
         "end": "2026-11-13T23:59:00+07:00",
         "label": "Jelajahi koleksi",
         "link": ""
