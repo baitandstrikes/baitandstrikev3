@@ -54,7 +54,8 @@
               {% if variant.inventory_management != blank and variant.inventory_quantity <= 0 %}{% continue %}{% endif %}
               {% if variant != blank %}
                 {% assign card_image = product.images | first %}
-                <article class="commerce-product" {{ block.shopify_attributes }}>
+                {% capture listing_card_attributes %}{% render 'listing-card-attributes', product: product, base_class: 'commerce-product' %}{% endcapture %}
+                <article {{ listing_card_attributes }} {{ block.shopify_attributes }}>
                   <a href="{{ variant.url }}" class="commerce-product__image">
                     {% if card_image %}
                       {{ card_image | image_url: width: 360 | image_tag: loading: 'lazy', widths: '120, 240, 360', sizes: '150px', alt: product.title }}
