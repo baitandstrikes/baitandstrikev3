@@ -57,13 +57,13 @@
         "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
         "disabled": false,
         "settings": {
-          "greeting_message": "",
+          "greeting_message": "Halo, selamat datang di BAITANDSTRIKE! Ada yang bisa kami bantu terkait produk, stok, atau pesanan Anda?",
           "show_featured_products": true,
           "featured_products": [
             "jemmy-bramastra-dc-reel-baitcasting-handle-kiri-rp044"
           ],
-          "background_color": "#3B3333",
-          "font_color": "#FFFFFF",
+          "background_color": "#3b3333",
+          "font_color": "#ffffff",
           "agent_invert_activator_colors": true,
           "button_color": "#000000",
           "launcher_style": "button",
