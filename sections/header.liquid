@@ -12,8 +12,12 @@
         {% assign category_title = category.title | downcase %}
         {% assign is_rod = false %}
         {% if category_title contains 'rod' or category_title contains 'joran' %}{% assign is_rod = true %}{% endif %}
+        {% assign has_subcategories = false %}
+        {% if category_title contains 'reel' or category_title contains 'senar' or category_title contains 'fishing line' or category_title contains 'umpan' or category_title contains 'fishing bait' or category_title contains 'kail' or category_title contains 'hook' or category_title contains 'aksesoris' or category_title contains 'accessor' or category_title contains 'accesor' %}
+          {% assign has_subcategories = true %}
+        {% endif %}
         {% unless category_title contains 'mn234' %}
-          {% if category.links != blank or is_rod %}
+          {% if category.links != blank or is_rod or has_subcategories %}
             <details class="bns-mobile-nav__group">
               <summary><span>{% render 'menu-label', title: category.title %}</span>{% render 'icon', name: 'chevron' %}</summary>
               <div class="bns-mobile-nav__children">
@@ -25,6 +29,8 @@
                       <a class="bns-mobile-nav__nested" href="{{ grandchild.url | escape }}">{% render 'menu-label', title: grandchild.title %}</a>
                     {% endfor %}
                   {% endfor %}
+                {% elsif has_subcategories %}
+                  {% render 'mobile-category-sublinks', category_title: category_title %}
                 {% elsif is_rod %}
                   {% assign technique_handles = 'kolam,jigging,casting,surf,stream,travel,popping,bottom' | split: ',' %}
                   <p class="bns-mobile-nav__hint">Koleksi teknik · semua perlengkapan</p>
