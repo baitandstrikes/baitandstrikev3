@@ -68,5 +68,22 @@
         "default": true
       }
     ]
+  },
+  {
+    "name": "Aktivitas pembelian",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "purchase_activity_enabled",
+        "label": "Tampilkan notifikasi pembelian",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "purchase_activity_feed_url",
+        "label": "URL feed aktivitas",
+        "info": "URL HTTPS Worker yang berakhiran /activity."
+      }
+    ]
   }
 ]
