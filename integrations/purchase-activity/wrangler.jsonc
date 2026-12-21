@@ -1,0 +1,22 @@
+{
+  "name": "bns-purchase-activity",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-21",
+  "vars": {
+    "SHOP_DOMAIN": "0vpkdt-6x.myshopify.com",
+    "STOREFRONT_ORIGIN": "https://baitandstrike.com"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bns-purchase-activity",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+    }
+  ],
+  "triggers": { "crons": ["17 2 * * *"] },
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true },
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  }
+}

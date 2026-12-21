@@ -1,0 +1,17 @@
+{% doc %}
+  Renders the optional purchase activity notification.
+{% enddoc %}
+{% if settings.purchase_activity_enabled and settings.purchase_activity_feed_url != blank and request.design_mode == false %}
+  {{ 'purchase-activity.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'purchase-activity.js' | asset_url }}" defer></script>
+  <aside class="bns-purchase-activity" data-purchase-activity data-feed-url="{{ settings.purchase_activity_feed_url | escape }}" hidden aria-label="{{ 'purchase_activity.label' | t | escape }}">
+    <a class="bns-purchase-activity__link" data-activity-link>
+      <img data-activity-image width="56" height="56" alt="" loading="lazy">
+      <span>
+        <span class="bns-purchase-activity__caption">{{ 'purchase_activity.caption' | t }}</span>
+        <strong data-activity-title></strong>
+      </span>
+    </a>
+    <button type="button" class="bns-purchase-activity__close" data-activity-close aria-label="{{ 'general.close' | t }}">×</button>
+  </aside>
+{% endif %}

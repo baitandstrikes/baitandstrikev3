@@ -322,5 +322,9 @@
     "desktop": "Buka menu browser dan pilih Instal aplikasi jika tersedia. Di Chrome atau Edge, opsi ini juga dapat muncul di bilah alamat.",
     "installed": "Bait & Strike sudah dibuka dalam mode aplikasi.",
     "done": "Mengerti"
+  },
+  "purchase_activity": {
+    "label": "Aktivitas pembelian",
+    "caption": "Pernah dibeli pelanggan BNS"
   }
 }
