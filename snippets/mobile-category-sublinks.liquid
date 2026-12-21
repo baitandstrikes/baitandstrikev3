@@ -1,0 +1,32 @@
+{% doc %}
+  Renders mobile subcategory links using existing product types.
+  @param {string} category_title - Lowercase category title.
+{% enddoc %}
+{% liquid
+  assign entries = ''
+  assign search_mode = 'type'
+  if category_title contains 'reel'
+    assign entries = 'Spinning Air Tawar~Reel > spinning freshwater|Spinning Laut~Reel > saltwater spinning|Baitcasting~Reel > baitcasting low-profile|Jigging~Reel > jigging|Trolling / Conventional~Reel > trolling/conventional'
+  elsif category_title contains 'senar' or category_title contains 'fishing line'
+    assign entries = 'Senar PE / Braided~Line > braided/PE|Senar Mono / Nylon~Line > Monofilament/nylon|Leader~Line > leader'
+  elsif category_title contains 'umpan' or category_title contains 'fishing bait'
+    assign entries = 'Topwater~Bait & Lure > topwater|Soft Bait~Bait & Lure > soft bait|Minnow~Bait & Lure > minnow|Metal Jig~Bait & Lure > metal jig|Frog~Bait & Lure > frog|Umpan Hidup / Tiruan~Bait & Lure > umpan hidup atau tiruan'
+  elsif category_title contains 'kail' or category_title contains 'hook'
+    assign entries = 'Single Hook~Hook > single hook|Treble Hook~Hook > treble hook|Circle Hook~Hook > circle hook|Jig Head~Hook > jig head|Worm Hook~Hook > worm hook|Sabiki~Hook > sabiki|Assist Hook~Hook > assist hook'
+  else
+    assign search_mode = 'title'
+    assign entries = 'Swivel~swivel|Snap Connector~snap|Split Ring~split ring|Tang Pancing~tang|Fish Grip~grip|Kotak Penyimpanan~box|Topi~topi|Sarung Tangan~sarung tangan'
+  endif
+  assign items = entries | split: '|'
+%}
+{% for item in items %}
+  {% assign parts = item | split: '~' %}
+  {% assign label = parts[0] %}
+  {% assign value = parts[1] %}
+  {% if search_mode == 'type' %}
+    {% assign search_query = 'product_type:"' | append: value | append: '"' %}
+  {% else %}
+    {% assign search_query = 'product_type:"FISHING ACCESSORIES" AND title:"' | append: value | append: '"' %}
+  {% endif %}
+  <a href="{{ routes.search_url }}?type=product&amp;q={{ search_query | url_encode }}">{{ label | escape }}</a>
+{% endfor %}
