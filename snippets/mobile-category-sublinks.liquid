@@ -5,7 +5,9 @@
 {% liquid
   assign entries = ''
   assign search_mode = 'type'
-  if category_title contains 'reel'
+  if category_title contains 'rod' or category_title contains 'joran'
+    assign entries = 'Joran Casting / Baitcasting~Fishing Rod > casting/baitcasting|Joran Spinning / Light Lure~Fishing Rod > spinning/light lure|Joran Offshore Jigging~Fishing Rod > offshore jigging|Joran Shore Jigging~Fishing Rod > shore jigging|Joran Surfcasting~Fishing Rod > surfcasting|Joran Ultralight~Fishing Rod > Ultralight'
+  elsif category_title contains 'reel'
     assign entries = 'Spinning Air Tawar~Reel > spinning freshwater|Spinning Laut~Reel > saltwater spinning|Baitcasting~Reel > baitcasting low-profile|Jigging~Reel > jigging|Trolling / Conventional~Reel > trolling/conventional'
   elsif category_title contains 'senar' or category_title contains 'fishing line'
     assign entries = 'Senar PE / Braided~Line > braided/PE|Senar Mono / Nylon~Line > Monofilament/nylon|Leader~Line > leader'

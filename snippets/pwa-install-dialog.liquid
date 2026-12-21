@@ -1,0 +1,25 @@
+{% doc %}
+  Renders installation guidance when the browser cannot show an install prompt.
+{% enddoc %}
+<dialog id="BnsInstallDialog" class="bns-install-dialog" aria-labelledby="BnsInstallTitle">
+  <div class="bns-install-dialog__header">
+    <h2 id="BnsInstallTitle">{{ 'pwa_install.title' | t }}</h2>
+    <form method="dialog"><button type="submit" class="bns-install-dialog__close" aria-label="{{ 'general.close' | t }}">×</button></form>
+  </div>
+  <p>{{ 'pwa_install.intro' | t }}</p>
+  <p data-install-guide="ios" hidden>{{ 'pwa_install.ios' | t }}</p>
+  <p data-install-guide="android" hidden>{{ 'pwa_install.android' | t }}</p>
+  <p data-install-guide="desktop" hidden>{{ 'pwa_install.desktop' | t }}</p>
+  <p data-install-guide="installed" hidden>{{ 'pwa_install.installed' | t }}</p>
+  <form method="dialog"><button type="submit" class="bns-install-dialog__done">{{ 'pwa_install.done' | t }}</button></form>
+</dialog>
+<style>
+  .bns-install-dialog { width: min(420px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 24px; border: 1px solid #dce7ec; border-radius: 16px; background: #fff; color: #123f5f; }
+  .bns-install-dialog::backdrop { background: rgb(0 0 0 / 45%); }
+  .bns-install-dialog__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .bns-install-dialog__header h2 { margin: 0; font-size: 20px; }
+  .bns-install-dialog__close { width: 40px; height: 40px; border: 0; background: transparent; color: inherit; font-size: 28px; cursor: pointer; }
+  .bns-install-dialog p { margin: 12px 0; line-height: 1.5; }
+  .bns-install-dialog [hidden] { display: none !important; }
+  .bns-install-dialog__done { min-height: 44px; padding: 8px 20px; border: 0; border-radius: 8px; background: #123f5f; color: #fff; font-weight: 700; cursor: pointer; }
+</style>

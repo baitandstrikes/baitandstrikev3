@@ -313,5 +313,14 @@
         }
       }
     }
+  },
+  "pwa_install": {
+    "title": "Install Bait & Strike",
+    "intro": "Add Bait & Strike to your home screen for quicker access.",
+    "ios": "In Safari, tap Share, then Add to Home Screen and confirm.",
+    "android": "Open the Chrome menu ⋮ and select Install app or Add to Home screen. If unavailable, open this site directly in Chrome.",
+    "desktop": "Open the browser menu and choose Install app if available. In Chrome or Edge, this may also appear in the address bar.",
+    "installed": "Bait & Strike is already open in app mode.",
+    "done": "Got it"
   }
 }
