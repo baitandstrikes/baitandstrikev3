@@ -22,7 +22,9 @@
               <summary><span>{% render 'menu-label', title: category.title %}</span>{% render 'icon', name: 'chevron' %}</summary>
               <div class="bns-mobile-nav__children">
                 <a href="{{ category.url | escape }}">{{ 'general.view_all' | t }} {% render 'menu-label', title: category.title %}</a>
-                {% if category.links != blank %}
+                {% if is_rod %}
+                  {% render 'mobile-category-sublinks', category_title: category_title %}
+                {% elsif category.links != blank %}
                   {% for child in category.links %}
                     <a href="{{ child.url | escape }}">{% render 'menu-label', title: child.title %}</a>
                     {% for grandchild in child.links %}
@@ -31,15 +33,6 @@
                   {% endfor %}
                 {% elsif has_subcategories %}
                   {% render 'mobile-category-sublinks', category_title: category_title %}
-                {% elsif is_rod %}
-                  {% assign technique_handles = 'kolam,jigging,casting,surf,stream,travel,popping,bottom' | split: ',' %}
-                  <p class="bns-mobile-nav__hint">Koleksi teknik · semua perlengkapan</p>
-                  {% for technique_handle in technique_handles %}
-                    {% assign technique = collections[technique_handle] %}
-                    {% if technique != blank %}
-                      <a href="{{ technique.url | escape }}">{{ technique.title | escape }}</a>
-                    {% endif %}
-                  {% endfor %}
                 {% endif %}
               </div>
             </details>
