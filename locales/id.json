@@ -313,5 +313,14 @@
     "complete_message": "Email terverifikasi. Pengajuan kemitraanmu sedang menunggu peninjauan tim Bait & Strike.",
     "code_error": "Kode tidak valid atau sudah kedaluwarsa. Periksa email lalu coba lagi.",
     "resent": "Kode verifikasi baru sudah dikirim."
+  },
+  "pwa_install": {
+    "title": "Pasang aplikasi Bait & Strike",
+    "intro": "Tambahkan Bait & Strike ke layar utama untuk akses lebih cepat.",
+    "ios": "Di Safari, ketuk Bagikan, lalu pilih Tambahkan ke Layar Utama dan konfirmasi.",
+    "android": "Buka menu ⋮ di Chrome, lalu pilih Instal aplikasi atau Tambahkan ke layar utama. Jika opsi belum muncul, buka situs ini langsung di Chrome.",
+    "desktop": "Buka menu browser dan pilih Instal aplikasi jika tersedia. Di Chrome atau Edge, opsi ini juga dapat muncul di bilah alamat.",
+    "installed": "Bait & Strike sudah dibuka dalam mode aplikasi.",
+    "done": "Mengerti"
   }
 }
