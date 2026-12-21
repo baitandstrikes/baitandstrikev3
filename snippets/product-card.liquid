@@ -37,19 +37,6 @@ Renders a product card with quick view.
     {% if product.vendor != blank %}<p class="card-vendor">{{ product.vendor | escape }}</p>{% endif %}
     <h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
     {% render 'price', product: product %}
-    <div class="card-specs">
-      {% unless product.has_only_default_variant %}
-        {% for option in product.options_with_values limit: 2 %}
-          <p>
-            <span>{{ option.name | escape }}:</span>
-            {% for value in option.values limit: 3 %}
-              {{ value.name | default: value | escape }}{% unless forloop.last %} / {% endunless %}
-            {% endfor %}
-            {% if option.values.size > 3 %} +{{ option.values.size | minus: 3 }}{% endif %}
-          </p>
-        {% endfor %}
-      {% endunless %}
-    </div>
     {% assign card_stock_count = 0 %}{% assign card_stock_tracked = true %}
     {% for inventory_variant in product.variants %}
       {% if inventory_variant.inventory_management == blank %}{% assign card_stock_tracked = false %}{% break %}{% endif %}
