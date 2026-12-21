@@ -322,5 +322,9 @@
     "desktop": "Open the browser menu and choose Install app if available. In Chrome or Edge, this may also appear in the address bar.",
     "installed": "Bait & Strike is already open in app mode.",
     "done": "Got it"
+  },
+  "purchase_activity": {
+    "label": "Purchase activity",
+    "caption": "Previously purchased by BNS customers"
   }
 }
