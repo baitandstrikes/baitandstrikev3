@@ -4,7 +4,75 @@
 <div class="header-right"><button type="button" class="icon-button header-action" data-tools-open="wishlist" aria-haspopup="dialog" aria-controls="ShoppingTools" aria-label="{{ 'tools.wishlist' | t }}"><span class="header-action__icon">{% render 'icon', name: 'heart' %}</span><span class="header-action__label">{{ 'tools.wishlist' | t }}</span></button>{% if shop.customer_accounts_enabled %}<button type="button" class="icon-button header-action" data-open-account aria-haspopup="dialog" aria-controls="AccountDialog" aria-label="{{ 'general.account' | t }}"><span class="header-action__icon">{% render 'icon', name: 'account' %}</span><span class="header-action__label">{{ 'general.account' | t }}</span></button>{% endif %}<a href="{{ routes.cart_url }}" class="icon-button header-action cart-trigger" data-open-cart aria-label="{{ 'general.cart' | t }}"><span class="header-action__icon">{% render 'icon', name: 'bag' %}<span class="cart-count" data-cart-count>{{ cart.item_count }}</span></span><span class="header-action__label">{{ 'general.cart' | t }}</span></a></div></div>
 <form action="{{ routes.search_url }}" method="get" class="catalog-header-search wrap" role="search"><label class="visually-hidden" for="DesktopHeaderQuery">{{ 'general.search' | t }}</label><input id="DesktopHeaderQuery" type="search" name="q" autocomplete="off" data-predictive-input data-predictive-results="DesktopPredictiveResults" aria-controls="DesktopPredictiveResults" placeholder="{{ 'discovery.search_hint' | t }}" required><input type="hidden" name="options[prefix]" value="last"><button type="submit" class="catalog-header-search__submit" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</button><div id="DesktopPredictiveResults" class="predictive-results desktop-predictive-results wrap" aria-live="polite" hidden></div></form>
 <div class="mobile-search-row wrap"><button type="button" class="mobile-search-back" aria-label="Kembali" onclick="history.back()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><form action="{{ routes.search_url }}" method="get" class="mobile-search-form" role="search"><label class="visually-hidden" for="MobileHeaderQuery">{{ 'general.search' | t }}</label><input id="MobileHeaderQuery" type="search" name="q" autocomplete="off" data-predictive-input data-predictive-results="MobilePredictiveResults" aria-controls="MobilePredictiveResults" placeholder="{{ 'discovery.search_hint' | t }}" required><input type="hidden" name="options[prefix]" value="last"><button type="submit" class="mobile-search-submit" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</button></form><div id="MobilePredictiveResults" class="predictive-results mobile-predictive-results wrap" aria-live="polite" hidden></div></div>
-<nav id="MainNav" class="main-nav" aria-label="{{ 'general.menu' | t }}"><div class="menu-dismiss"><span>{{ 'general.menu' | t }}</span><button class="icon-button" data-menu-toggle aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button></div><div class="nav-inner wrap">{% if section.settings.menu != blank %}{% for link in section.settings.menu.links %}{% if link.links != blank %}{% assign menu_title = link.title | downcase %}<details class="mega-item{% if menu_title contains 'product' or menu_title contains 'catalog' or menu_title contains 'produk' or menu_title contains 'categor' or menu_title contains 'kategori' %} product-mega-item{% endif %}"><summary>{% if menu_title contains 'product' or menu_title contains 'catalog' or menu_title contains 'produk' or menu_title contains 'categor' or menu_title contains 'kategori' %}Produk{% else %}{% render 'menu-label', title: link.title %}{% endif %}{% render 'icon', name: 'chevron' %}</summary>{% if menu_title contains 'product' or menu_title contains 'catalog' or menu_title contains 'produk' or menu_title contains 'categor' or menu_title contains 'kategori' %}{% render 'product-mega-menu', menu_link: link %}{% else %}<div class="mega-panel"><a class="mega-all" href="{{ link.url }}">{{ 'general.view_all' | t }} {% render 'menu-label', title: link.title %} →</a><div class="mega-columns">{% for child in link.links %}<div><a href="{{ child.url }}" class="mega-heading">{% render 'menu-label', title: child.title %}</a>{% if child.links != blank %}<ul>{% for grand in child.links %}<li><a href="{{ grand.url }}">{% render 'menu-label', title: grand.title %}</a></li>{% endfor %}</ul>{% endif %}</div>{% endfor %}</div></div>{% endif %}</details>{% else %}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{% render 'menu-label', title: link.title %}</a>{% endif %}{% endfor %}{% else %}<a href="{{ routes.all_products_collection_url }}">{{ 'general.collections' | t }}</a><a href="{{ routes.search_url }}">{{ 'general.search' | t }}</a>{% endif %}{% assign track_url = section.settings.track_link_url | default: pages['lacak-paket'].url %}{% assign track_in_menu = false %}{% for menu_link in section.settings.menu.links %}{% if track_url != blank and menu_link.url == track_url %}{% assign track_in_menu = true %}{% endif %}{% endfor %}{% if section.settings.show_track_link and track_url != blank and track_in_menu == false %}<a href="{{ track_url }}"{% if page.url == track_url %} aria-current="page"{% endif %}>{{ section.settings.track_link_label | escape }}</a>{% endif %}
+<nav id="MainNav" class="main-nav" aria-label="{{ 'general.menu' | t }}"><div class="menu-dismiss"><span>{{ 'general.menu' | t }}</span><button class="icon-button" data-menu-toggle aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button></div><div class="bns-mobile-nav">
+  {% for link in section.settings.menu.links %}
+    {% assign mobile_title = link.title | downcase %}
+    {% if mobile_title contains 'product' or mobile_title contains 'produk' or mobile_title contains 'catalog' or mobile_title contains 'kategori' %}
+      {% for category in link.links %}
+        {% assign category_title = category.title | downcase %}
+        {% assign is_rod = false %}
+        {% if category_title contains 'rod' or category_title contains 'joran' %}{% assign is_rod = true %}{% endif %}
+        {% unless category_title contains 'mn234' %}
+          {% if category.links != blank or is_rod %}
+            <details class="bns-mobile-nav__group">
+              <summary><span>{% render 'menu-label', title: category.title %}</span>{% render 'icon', name: 'chevron' %}</summary>
+              <div class="bns-mobile-nav__children">
+                <a href="{{ category.url | escape }}">{{ 'general.view_all' | t }} {% render 'menu-label', title: category.title %}</a>
+                {% if category.links != blank %}
+                  {% for child in category.links %}
+                    <a href="{{ child.url | escape }}">{% render 'menu-label', title: child.title %}</a>
+                    {% for grandchild in child.links %}
+                      <a class="bns-mobile-nav__nested" href="{{ grandchild.url | escape }}">{% render 'menu-label', title: grandchild.title %}</a>
+                    {% endfor %}
+                  {% endfor %}
+                {% elsif is_rod %}
+                  {% assign technique_handles = 'kolam,jigging,casting,surf,stream,travel,popping,bottom' | split: ',' %}
+                  <p class="bns-mobile-nav__hint">Koleksi teknik · semua perlengkapan</p>
+                  {% for technique_handle in technique_handles %}
+                    {% assign technique = collections[technique_handle] %}
+                    {% if technique != blank %}
+                      <a href="{{ technique.url | escape }}">{{ technique.title | escape }}</a>
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+              </div>
+            </details>
+          {% else %}
+            <a class="bns-mobile-nav__link" href="{{ category.url | escape }}">{% render 'menu-label', title: category.title %}</a>
+          {% endif %}
+        {% endunless %}
+      {% endfor %}
+    {% elsif link.links != blank %}
+      <details class="bns-mobile-nav__group">
+        <summary><span>{% render 'menu-label', title: link.title %}</span>{% render 'icon', name: 'chevron' %}</summary>
+        <div class="bns-mobile-nav__children">
+          <a href="{{ link.url | escape }}">{{ 'general.view_all' | t }} {% render 'menu-label', title: link.title %}</a>
+          {% for child in link.links %}
+            <a href="{{ child.url | escape }}">{% render 'menu-label', title: child.title %}</a>
+            {% for grandchild in child.links %}
+              <a class="bns-mobile-nav__nested" href="{{ grandchild.url | escape }}">{% render 'menu-label', title: grandchild.title %}</a>
+            {% endfor %}
+          {% endfor %}
+        </div>
+      </details>
+    {% else %}
+      <a class="bns-mobile-nav__link" href="{{ link.url | escape }}"{% if link.current %} aria-current="page"{% endif %}>{% render 'menu-label', title: link.title %}</a>
+    {% endif %}
+  {% endfor %}
+  {% assign mobile_track_url = section.settings.track_link_url | default: pages['lacak-paket'].url %}
+  {% assign mobile_track_in_menu = false %}
+  {% for link in section.settings.menu.links %}
+    {% if mobile_track_url != blank and link.url == mobile_track_url %}{% assign mobile_track_in_menu = true %}{% endif %}
+  {% endfor %}
+  {% if section.settings.show_track_link and mobile_track_url != blank and mobile_track_in_menu == false %}
+    <a class="bns-mobile-nav__link" href="{{ mobile_track_url | escape }}">{{ section.settings.track_link_label | escape }}</a>
+  {% endif %}
+  {% assign mobile_install = pages['cara-instal-aplikasi'] %}
+  {% if mobile_install != blank %}
+    <a class="bns-mobile-nav__link" href="{{ mobile_install.url | escape }}">Pasang aplikasi</a>
+  {% endif %}
+</div>
+<div class="nav-inner wrap">{% if section.settings.menu != blank %}{% for link in section.settings.menu.links %}{% if link.links != blank %}{% assign menu_title = link.title | downcase %}<details class="mega-item{% if menu_title contains 'product' or menu_title contains 'catalog' or menu_title contains 'produk' or menu_title contains 'categor' or menu_title contains 'kategori' %} product-mega-item{% endif %}"><summary>{% if menu_title contains 'product' or menu_title contains 'catalog' or menu_title contains 'produk' or menu_title contains 'categor' or menu_title contains 'kategori' %}Produk{% else %}{% render 'menu-label', title: link.title %}{% endif %}{% render 'icon', name: 'chevron' %}</summary>{% if menu_title contains 'product' or menu_title contains 'catalog' or menu_title contains 'produk' or menu_title contains 'categor' or menu_title contains 'kategori' %}{% render 'product-mega-menu', menu_link: link %}{% else %}<div class="mega-panel"><a class="mega-all" href="{{ link.url }}">{{ 'general.view_all' | t }} {% render 'menu-label', title: link.title %} →</a><div class="mega-columns">{% for child in link.links %}<div><a href="{{ child.url }}" class="mega-heading">{% render 'menu-label', title: child.title %}</a>{% if child.links != blank %}<ul>{% for grand in child.links %}<li><a href="{{ grand.url }}">{% render 'menu-label', title: grand.title %}</a></li>{% endfor %}</ul>{% endif %}</div>{% endfor %}</div></div>{% endif %}</details>{% else %}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{% render 'menu-label', title: link.title %}</a>{% endif %}{% endfor %}{% else %}<a href="{{ routes.all_products_collection_url }}">{{ 'general.collections' | t }}</a><a href="{{ routes.search_url }}">{{ 'general.search' | t }}</a>{% endif %}{% assign track_url = section.settings.track_link_url | default: pages['lacak-paket'].url %}{% assign track_in_menu = false %}{% for menu_link in section.settings.menu.links %}{% if track_url != blank and menu_link.url == track_url %}{% assign track_in_menu = true %}{% endif %}{% endfor %}{% if section.settings.show_track_link and track_url != blank and track_in_menu == false %}<a href="{{ track_url }}"{% if page.url == track_url %} aria-current="page"{% endif %}>{{ section.settings.track_link_label | escape }}</a>{% endif %}
   {% assign install_guide = pages['cara-instal-aplikasi'] %}
   {% if install_guide != blank %}
     <div class="bns-install">
@@ -21,6 +89,24 @@
 </div></nav><button type="button" class="menu-backdrop" data-menu-toggle tabindex="-1" aria-label="{{ 'general.close' | t }}"></button>
 <div id="HeaderSearch" class="header-search" hidden><form action="{{ routes.search_url }}" method="get" class="wrap search-form" role="search"><label class="visually-hidden" for="HeaderQuery">{{ 'general.search' | t }}</label><input id="HeaderQuery" type="search" name="q" autocomplete="off" data-predictive-input aria-controls="PredictiveResults" placeholder="{{ 'discovery.search_hint' | t }}" required><input type="hidden" name="options[prefix]" value="last"><button class="icon-button" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</button><button type="button" class="icon-button" data-search-toggle aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button></form><div id="PredictiveResults" class="predictive-results wrap" aria-live="polite" hidden></div></div>
 </header>
+<style>
+.bns-mobile-nav{display:none}
+@media(max-width:749px){
+.site-header .main-nav>.nav-inner{display:none!important}
+.site-header .bns-mobile-nav{display:block;width:100%;padding:0 16px 20px;color:#14212b;background:#fff}
+.bns-mobile-nav__group,.bns-mobile-nav__link{border-bottom:1px solid #dce4eb}
+.bns-mobile-nav__group>summary,.bns-mobile-nav__link,.bns-mobile-nav__children>a{display:flex;align-items:center;min-height:46px;padding:10px 4px;color:#14212b;text-decoration:none;font-size:15px;line-height:1.4}
+.bns-mobile-nav__group>summary{justify-content:space-between;cursor:pointer;list-style:none;font-weight:600}
+.bns-mobile-nav__group>summary::-webkit-details-marker{display:none}
+.bns-mobile-nav__group>summary .icon{width:18px;height:18px;flex:none}
+.bns-mobile-nav__group[open]>summary .icon{transform:rotate(180deg)}
+.bns-mobile-nav__children{padding:0 0 8px 16px}
+.bns-mobile-nav__children>a{border-bottom:1px solid #e6ebef;min-height:44px}
+.bns-mobile-nav__children>a.bns-mobile-nav__nested{padding-left:16px}
+.bns-mobile-nav__hint{margin:12px 4px 2px;font-size:12px;color:#475569}
+.bns-mobile-nav :is(a,summary):focus-visible{outline:2px solid #1769aa;outline-offset:2px}
+}
+</style>
 <style>
 .site-header .header-right .header-action{width:auto;height:auto;min-width:48px;min-height:44px;padding:3px 2px;display:flex;flex-direction:column;gap:3px;white-space:nowrap}
 .site-header .header-action__icon{position:relative;display:block;line-height:0}
