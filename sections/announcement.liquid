@@ -23,10 +23,10 @@
   .bns-utility-bar__links :is(a,button):hover { text-decoration: underline; }
   .bns-utility-bar__links :is(a,button):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   @media (max-width: 749px) {
-    .bns-utility-bar__inner { flex-wrap: wrap; justify-content: center; gap: 0 8px; padding: 2px 12px; }
-    .bns-utility-bar__message { width: 100%; text-align: center; }
-    .bns-utility-bar__links { margin: 0; gap: 16px; }
-    .bns-utility-bar__links :is(a,button) { min-height: 40px; }
+    .bns-utility-bar__links { display: none; }
+    .bns-utility-bar__inner { justify-content: center; min-height: 0; padding-block: 6px; }
+    .bns-utility-bar__message { text-align: center; }
+    .bns-utility-bar:not(:has(.bns-utility-bar__message)) { display: none; }
   }
 </style>
 {% schema %}
