@@ -8,7 +8,18 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_access": {
+  "header_utilities": {
+  "label": "Tautan bantuan",
+  "balance": "Balance Tackle",
+  "app": "Aplikasi",
+  "help": "Bantuan",
+  "intro": "Balance tackle membantu memilih kombinasi joran, reel, dan senar yang nyaman sesuai teknik mancing.",
+  "rod": "Pilih joran sesuai teknik dan perhatikan rating lure serta senar yang tertera.",
+  "reel": "Sesuaikan ukuran dan bobot reel dengan joran. Pasang reel lalu cek kenyamanan genggaman.",
+  "line": "Pilih senar sesuai rating joran dan kapasitas spool reel.",
+  "test": "Pegang set di posisi memancing. Cek titik berat dan sesuaikan pilihan jika terasa terlalu berat di ujung atau pangkal."
+},
+"customer_access": {
     "dialog_intro": "Masuk ke akun pelanggan atau ajukan kemitraan grosir.",
     "orders": "Akun & pesanan",
     "login_eyebrow": "AKUN PELANGGAN",
