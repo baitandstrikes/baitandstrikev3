@@ -8,7 +8,18 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_access": {
+  "header_utilities": {
+  "label": "Help links",
+  "balance": "Balance Tackle",
+  "app": "App",
+  "help": "Help",
+  "intro": "A balanced tackle setup combines a rod, reel and line suited to your fishing technique.",
+  "rod": "Choose a rod for your technique and check its lure and line ratings.",
+  "reel": "Match reel size and weight to the rod. Fit the reel and check your grip.",
+  "line": "Choose line within the rod rating and reel spool capacity.",
+  "test": "Hold the setup in your fishing position. Check the balance and adjust if the tip or handle feels too heavy."
+},
+"customer_access": {
     "dialog_intro": "Masuk ke akun pelanggan atau ajukan kemitraan grosir.",
     "orders": "Akun & pesanan",
     "login_eyebrow": "AKUN PELANGGAN",
