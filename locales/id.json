@@ -315,6 +315,7 @@
     "resent": "Kode verifikasi baru sudah dikirim."
   },
   "pwa_install": {
+    "install": "Pasang aplikasi",
     "title": "Pasang aplikasi Bait & Strike",
     "intro": "Tambahkan Bait & Strike ke layar utama untuk akses lebih cepat.",
     "ios": "Di Safari, ketuk Bagikan, lalu pilih Tambahkan ke Layar Utama dan konfirmasi.",
