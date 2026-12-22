@@ -5,12 +5,14 @@
       {% else %}<span class="bns-utility-bar__message">{{ section.settings.text | escape }}</span>{% endif %}
     {% endif %}
     <nav class="bns-utility-bar__links" aria-label="{{ 'header_utilities.label' | t | escape }}">
-      <a href="{{ pages['panduan-balance-tackle'].url | default: '/pages/panduan-balance-tackle' | escape }}">{% render 'icon', name: 'balance' %}<span>{{ 'header_utilities.balance' | t }}</span></a>
+      <button type="button" data-balance-open aria-haspopup="dialog" aria-controls="BnsBalanceGuide">{% render 'icon', name: 'balance' %}<span>{{ 'header_utilities.balance' | t }}</span></button>
       <a data-install-app href="{{ pages['cara-instal-aplikasi'].url | default: '/pages/cara-instal-aplikasi' | escape }}">{% render 'icon', name: 'download' %}<span>{{ 'header_utilities.app' | t }}</span></a>
       <a href="{{ pages['faq'].url | default: '/pages/faq' | escape }}">{% render 'icon', name: 'help' %}<span>{{ 'header_utilities.help' | t }}</span></a>
     </nav>
   </div>
 </div>
+{% render 'balance-tackle-guide' %}
+<script src="{{ 'header-utilities.js' | asset_url }}" defer></script>
 <style>
   .bns-utility-bar { background: var(--utility-bg); color: var(--utility-ink); }
   .bns-utility-bar__inner.wrap { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; max-width: none; min-height: 36px; padding-inline: clamp(16px, 2vw, 32px); }

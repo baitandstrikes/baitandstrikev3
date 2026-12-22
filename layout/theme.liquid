@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="id">
 <head>
+{% if request.page_type == 'page' %}
+  {% if page.handle == 'balance-tackle-casting-popping' or page.handle == 'balance-tackle-jigging' %}
+    <style>
+      #MainContent .rte table { display: table !important; width: 100% !important; max-width: none !important; border-collapse: collapse; margin-inline: auto; }
+      #MainContent .rte table thead { display: table-header-group !important; }
+      #MainContent .rte table tbody { display: table-row-group !important; }
+      #MainContent .rte table tr { display: table-row !important; }
+      #MainContent .rte table :is(th,td) { display: table-cell !important; text-align: center !important; vertical-align: middle; }
+    </style>
+  {% endif %}
+{% endif %}
 <script>
   window.bnsDeferredInstall = null;
   window.addEventListener('beforeinstallprompt', function(event) {
