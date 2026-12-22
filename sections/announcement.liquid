@@ -16,17 +16,17 @@
 <style>
   .bns-utility-bar { background: var(--utility-bg); color: var(--utility-ink); }
   .bns-utility-bar__inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; }
-  .bns-utility-bar__message { font-size: 12px; color: inherit; }
+  .bns-utility-bar__message { flex: 1 1 auto; min-width: 0; font-size: 12px; color: inherit; text-align: left; }
   .bns-utility-bar__links { display: flex; align-items: center; gap: 18px; flex-shrink: 0; margin-left: auto; }
   .bns-utility-bar__links :is(a,button) { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-size: 13px; text-decoration: none; cursor: pointer; white-space: nowrap; }
   .bns-utility-bar__links .icon { width: 16px; height: 16px; }
   .bns-utility-bar__links :is(a,button):hover { text-decoration: underline; }
   .bns-utility-bar__links :is(a,button):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   @media (max-width: 749px) {
-    .bns-utility-bar__inner { flex-wrap: wrap; justify-content: center; gap: 0 8px; padding: 2px 12px; }
-    .bns-utility-bar__message { width: 100%; text-align: center; }
-    .bns-utility-bar__links { margin: 0; gap: 16px; }
-    .bns-utility-bar__links :is(a,button) { min-height: 40px; }
+    .bns-utility-bar__links { display: none; }
+    .bns-utility-bar__inner { justify-content: center; min-height: 0; padding-block: 6px; }
+    .bns-utility-bar__message { flex: 0 1 auto; text-align: center; }
+    .bns-utility-bar:not(:has(.bns-utility-bar__message)) { display: none; }
   }
 </style>
 {% schema %}

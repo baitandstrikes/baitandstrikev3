@@ -1,0 +1,26 @@
+{% doc %}
+  Displays the fishing tackle balance guide.
+{% enddoc %}
+<dialog id="BnsBalanceGuide" class="bns-balance-guide" aria-labelledby="BnsBalanceTitle">
+  <div class="bns-balance-guide__heading">
+    <h2 id="BnsBalanceTitle">{{ 'header_utilities.balance' | t }}</h2>
+    <form method="dialog"><button type="submit" aria-label="{{ 'general.close' | t | escape }}">{% render 'icon', name: 'close' %}</button></form>
+  </div>
+  <p>{{ 'header_utilities.intro' | t }}</p>
+  <ol>
+    <li>{{ 'header_utilities.rod' | t }}</li>
+    <li>{{ 'header_utilities.reel' | t }}</li>
+    <li>{{ 'header_utilities.line' | t }}</li>
+    <li>{{ 'header_utilities.test' | t }}</li>
+  </ol>
+  <form method="dialog"><button type="submit" class="button">{{ 'general.close' | t }}</button></form>
+</dialog>
+<style>
+  .bns-balance-guide { width: min(480px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 24px; border: 1px solid #dce7ec; border-radius: 16px; color: #123f5f; background: #fff; }
+  .bns-balance-guide::backdrop { background: rgb(0 0 0 / 45%); }
+  .bns-balance-guide__heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .bns-balance-guide__heading h2 { margin: 0; font-size: 22px; }
+  .bns-balance-guide__heading button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+  .bns-balance-guide li { margin-block: 10px; }
+  body:has(#BnsBalanceGuide[open]) { overflow: hidden; }
+</style>
