@@ -315,6 +315,7 @@
     }
   },
   "pwa_install": {
+    "install": "Install app",
     "title": "Install Bait & Strike",
     "intro": "Add Bait & Strike to your home screen for quicker access.",
     "ios": "In Safari, tap Share, then Add to Home Screen and confirm.",
