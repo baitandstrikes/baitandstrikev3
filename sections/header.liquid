@@ -71,7 +71,7 @@
     {% assign utility_title = link.title | downcase %}
     {% if utility_title == 'faq' or utility_title == 'bantuan' or link.url == pages['faq'].url %}{% assign utility_help_in_menu = true %}{% endif %}
   {% endfor %}
-  <button type="button" class="bns-mobile-nav__link bns-mobile-utility" data-balance-open aria-haspopup="dialog" aria-controls="BnsBalanceGuide">{% render 'icon', name: 'balance' %}{{ 'header_utilities.balance' | t }}</button>
+  <a class="bns-mobile-nav__link bns-mobile-utility" href="{{ pages['panduan-balance-tackle'].url | default: '/pages/panduan-balance-tackle' | escape }}">{% render 'icon', name: 'balance' %}{{ 'header_utilities.balance' | t }}</a>
   <a class="bns-mobile-nav__link bns-mobile-utility" data-install-app href="{{ pages['cara-instal-aplikasi'].url | default: '/pages/cara-instal-aplikasi' | escape }}">{% render 'icon', name: 'download' %}{{ 'header_utilities.app' | t }}</a>
   {% unless utility_help_in_menu %}
     <a class="bns-mobile-nav__link bns-mobile-utility" href="{{ pages['faq'].url | default: '/pages/faq' | escape }}">{% render 'icon', name: 'help' %}{{ 'header_utilities.help' | t }}</a>
