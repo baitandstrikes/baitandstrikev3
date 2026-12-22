@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="id">
 <head>
+<script>
+  window.bnsDeferredInstall = null;
+  window.addEventListener('beforeinstallprompt', function(event) {
+    event.preventDefault();
+    window.bnsDeferredInstall = event;
+  });
+</script>
+<script src="{{ 'pwa-install.js' | asset_url }}" defer></script>
 <link rel="manifest" href="{{ 'bns-web-app.json' | asset_url }}" crossorigin="anonymous">
 <link rel="apple-touch-icon" sizes="180x180" href="https://cdn.shopify.com/s/files/1/0838/8824/2905/files/bns-app-logo-512.png?v=1795592535&amp;width=180">
  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWH8K9ZD"></script>
@@ -71,7 +79,7 @@
     #mp-rfq-widget-root .mprfq-show-mobile{bottom:calc(96px + env(safe-area-inset-bottom))!important}
   }
 </style>
-<script src="{{ 'pwa-install.js' | asset_url }}" defer></script>
+
 </head>
 <body class="catalog-refresh page-{{ request.page_type }}{% if settings.animations %} motion-enabled{% endif %}"{% if product %} data-listing-color="{% if product.metafields.custom.listing_color.value != blank %}{{ product.metafields.custom.listing_color.value | color_to_hex | escape }}{% endif %}" data-listing-border-color="{% if product.metafields.custom.listing_border_color.value != blank %}{{ product.metafields.custom.listing_border_color.value | color_to_hex | escape }}{% endif %}" data-listing-badge="{{ product.metafields.custom.listing_badge.value | escape }}" data-listing-group="{{ product.metafields.custom.listing_group.value | escape }}" data-listing-variant-color="{% if product.selected_or_first_available_variant.metafields.custom.listing_color.value != blank %}{{ product.selected_or_first_available_variant.metafields.custom.listing_color.value | color_to_hex | escape }}{% endif %}" data-listing-variant-border-color="{% if product.selected_or_first_available_variant.metafields.custom.listing_border_color.value != blank %}{{ product.selected_or_first_available_variant.metafields.custom.listing_border_color.value | color_to_hex | escape }}{% endif %}" data-listing-variant-badge="{{ product.selected_or_first_available_variant.metafields.custom.listing_badge.value | escape }}" data-listing-enabled="{{ product.metafields.custom.listing_color_enabled.value }}"{% endif %}>
 <a href="#MainContent" class="skip-link">{{ 'general.skip' | t }}</a>
