@@ -1,4 +1,34 @@
-{% if section.settings.text != blank %}<div class="announcement" style="--announcement-bg:{{ section.settings.background }};--announcement-ink:{{ section.settings.foreground }}">{% if section.settings.link != blank %}<a href="{{ section.settings.link }}">{{ section.settings.text | escape }}</a>{% else %}<span>{{ section.settings.text | escape }}</span>{% endif %}</div>{% endif %}
+<div class="bns-utility-bar" style="--utility-bg:{{ section.settings.background }};--utility-ink:{{ section.settings.foreground }}">
+  <div class="bns-utility-bar__inner wrap">
+    {% if section.settings.text != blank %}
+      {% if section.settings.link != blank %}<a class="bns-utility-bar__message" href="{{ section.settings.link | escape }}">{{ section.settings.text | escape }}</a>
+      {% else %}<span class="bns-utility-bar__message">{{ section.settings.text | escape }}</span>{% endif %}
+    {% endif %}
+    <nav class="bns-utility-bar__links" aria-label="{{ 'header_utilities.label' | t | escape }}">
+      <button type="button" data-balance-open aria-haspopup="dialog" aria-controls="BnsBalanceGuide">{% render 'icon', name: 'balance' %}<span>{{ 'header_utilities.balance' | t }}</span></button>
+      <a data-install-app href="{{ pages['cara-instal-aplikasi'].url | default: '/pages/cara-instal-aplikasi' | escape }}">{% render 'icon', name: 'download' %}<span>{{ 'header_utilities.app' | t }}</span></a>
+      <a href="{{ pages['faq'].url | default: '/pages/faq' | escape }}">{% render 'icon', name: 'help' %}<span>{{ 'header_utilities.help' | t }}</span></a>
+    </nav>
+  </div>
+</div>
+{% render 'balance-tackle-guide' %}
+<script src="{{ 'header-utilities.js' | asset_url }}" defer></script>
+<style>
+  .bns-utility-bar { background: var(--utility-bg); color: var(--utility-ink); }
+  .bns-utility-bar__inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; }
+  .bns-utility-bar__message { font-size: 12px; color: inherit; }
+  .bns-utility-bar__links { display: flex; align-items: center; gap: 18px; flex-shrink: 0; margin-left: auto; }
+  .bns-utility-bar__links :is(a,button) { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-size: 13px; text-decoration: none; cursor: pointer; white-space: nowrap; }
+  .bns-utility-bar__links .icon { width: 16px; height: 16px; }
+  .bns-utility-bar__links :is(a,button):hover { text-decoration: underline; }
+  .bns-utility-bar__links :is(a,button):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  @media (max-width: 749px) {
+    .bns-utility-bar__inner { flex-wrap: wrap; justify-content: center; gap: 0 8px; padding: 2px 12px; }
+    .bns-utility-bar__message { width: 100%; text-align: center; }
+    .bns-utility-bar__links { margin: 0; gap: 16px; }
+    .bns-utility-bar__links :is(a,button) { min-height: 40px; }
+  }
+</style>
 {% schema %}
 {
   "name": "Announcement",
