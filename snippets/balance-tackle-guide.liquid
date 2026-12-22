@@ -4,13 +4,13 @@
 <dialog id="BnsBalanceGuide" class="bns-balance-guide" aria-labelledby="BnsBalanceTitle">
   <div class="bns-balance-guide__heading">
     <h2 id="BnsBalanceTitle">{{ 'header_utilities.balance' | t }}</h2>
-    <form method="dialog"><button type="submit" aria-label="{{ 'general.close' | t | escape }}">{% render 'icon', name: 'close' %}</button></form>
+    <form method="dialog"><button type="submit" aria-label="Tutup">{% render 'icon', name: 'close' %}</button></form>
   </div>
-  <p>{% if request.locale.iso_code == 'en' %}Choose a BNS guide for your fishing technique.{% else %}Pilih panduan BNS sesuai teknik memancing.{% endif %}</p>
+  <p>Pilih panduan BNS sesuai teknik memancing.</p>
   <div class="bns-balance-guide__links">
     <a href="{{ pages['balance-tackle-casting-popping'].url | default: '/pages/balance-tackle-casting-popping' | escape }}">Casting &amp; Popping <span aria-hidden="true">→</span></a>
     <a href="{{ pages['balance-tackle-jigging'].url | default: '/pages/balance-tackle-jigging' | escape }}">Jigging <span aria-hidden="true">→</span></a>
-    <a href="{{ pages['panduan-balance-tackle'].url | default: '/pages/panduan-balance-tackle' | escape }}">{% if request.locale.iso_code == 'en' %}All guides{% else %}Semua panduan{% endif %} <span aria-hidden="true">→</span></a>
+    <a href="{{ pages['panduan-balance-tackle'].url | default: '/pages/panduan-balance-tackle' | escape }}">Semua panduan <span aria-hidden="true">→</span></a>
   </div>
 </dialog>
 <style>
