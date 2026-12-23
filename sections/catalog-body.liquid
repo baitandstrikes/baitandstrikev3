@@ -76,7 +76,9 @@
               {% if category_collection.handle == 'fishing-bait' %}
                 {% assign priority_handles = 'jemmy-minnow-trolling-mn234,jemmy-lure-minnow-lm160,jemmy-metal-jig-new-design-3d-printing-gid-60g-hook-super-kuat-mj103,jemmy-lure-minnow-lm159' | split: ',' %}
               {% elsif category_collection.handle == 'hook' %}
-                {% assign priority_handles = 'treble-hook-jemmy-6xstrong-kup029,10pcs-kail-pancing-high-carbon-steel-metalic-blue-kuat-tajam-kup023' | split: ',' %}
+                {% assign priority_handles = '10pcs-kail-pancing-high-carbon-steel-metalic-blue-kuat-tajam-kup023,10pcs-kail-pancing-dasaran-konceran-circle-hook-octopus-high-carbon-steel-kup025,10pcs-kail-pancing-high-carbon-steel-kuat-tajam-kup021,10pcs-kail-pancing-1030r-bahan-high-carbon-steel-kuat-tajam-kup022,treble-hook-jemmy-6xstrong-kup029' | split: ',' %}
+              {% elsif category_collection.handle == 'fishing-line' %}
+                {% assign priority_handles = 'jemmy-zeus-senar-pe-x12-150m-300m-kualitas-japan-sp021,jemmy-neptune-senar-pe-x9-150m-300m-kualitas-japan-sp020,jemmy-shockleader-flurocarbon-50m-sp022' | split: ',' %}
               {% endif %}
               {% assign rendered_handles = '|' %}
               {% assign card_count = 0 %}
