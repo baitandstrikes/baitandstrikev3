@@ -378,7 +378,16 @@
           "settings": {
             "title": "Reel",
             "collection": "reel",
-            "featured_products": [],
+            "featured_products": [
+              "jemmy-bramastra-dc-reel-baitcasting-handle-kiri-rp044",
+              "reel-spinning-jemmy-fynix-rp079",
+              "reel-spinning-jemmy-spartan-rp078",
+              "reel-baitcasting-guangwei-ce6-rp027",
+              "lurekiller-ocean-jigging-reel-overhead-rp023",
+              "reel-baitcasting-lemoren-black-panther-rp004",
+              "reel-baitcasting-lemoren-demon-hunter-renaud-rp003",
+              "reel-baitcasting-proberos-cnc-army-rp104"
+            ],
             "asset": "category-reel.png"
           }
         },
