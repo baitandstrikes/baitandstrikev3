@@ -16,15 +16,18 @@
           "type": "promo",
           "settings": {
             "image": "shopify://shop_images/exec-ea210ddb-c19d-4921-818b-bb5140861d9a_41938cc7-7f25-4996-bef8-bfdbefd84112.png",
+            "asset": "",
+            "image_url": "",
             "eyebrow": "KHUSUS TOKO PANCING & RESELLER",
+            "mobile_eyebrow": "",
             "mobile_description": "Harga grosir dan dukungan untuk mengembangkan usahamu.",
-            "title": "Tumbuh Bareng BAIT&STRIKE",
             "mobile_title": "Tumbuh Bareng BAIT&STRIKE",
-            "button_label": "DAFTAR JADI MITRA",
             "mobile_button_label": "DAFTAR JADI MITRA",
-            "link": "/wholesale-signup?sp_menu=wholesale-signup",
             "mobile_link": "/wholesale-signup?sp_menu=wholesale-signup",
-            "mobile_only": true
+            "mobile_only": true,
+            "title": "Tumbuh Bareng BAIT&STRIKE",
+            "button_label": "DAFTAR JADI MITRA",
+            "link": "/wholesale-signup?sp_menu=wholesale-signup"
           }
         },
         "promo_1": {
@@ -33,6 +36,12 @@
             "asset": "",
             "image_url": "https://cdn.shopify.com/s/files/1/0838/8824/2905/files/foto-jemmy-landscape.png?v=1794890520",
             "eyebrow": "SIAP UNTUK PERJALANAN PANCING BERIKUTNYA",
+            "mobile_eyebrow": "",
+            "mobile_description": "",
+            "mobile_title": "",
+            "mobile_button_label": "",
+            "mobile_link": "",
+            "mobile_only": false,
             "title": "Joran, reel, umpan dan aksesori dalam satu tempat",
             "button_label": "LIHAT PRODUK BARU",
             "link": "/collections/new-arrival"
@@ -44,6 +53,12 @@
             "asset": "bns-store-hero.jpg",
             "image_url": "",
             "eyebrow": "PILIHAN LENGKAP UNTUK PEMANCING",
+            "mobile_eyebrow": "",
+            "mobile_description": "",
+            "mobile_title": "",
+            "mobile_button_label": "",
+            "mobile_link": "",
+            "mobile_only": false,
             "title": "Temukan perlengkapan yang pas untuk setiap teknik memancing",
             "button_label": "JELAJAHI SEMUA PRODUK",
             "link": "/collections/all"
@@ -345,7 +360,16 @@
           "settings": {
             "title": "Joran",
             "collection": "fishing-rods-joran",
-            "featured_products": [],
+            "featured_products": [
+              "jemmy-joran-arjuna-jp175",
+              "jemmy-joran-casting-nakya-ultralight-jp153",
+              "jemmy-joran-nakya-ultralight-jp151",
+              "jemmy-joran-solver-jp046",
+              "jemmy-bima-shore-jig-full-fuji-3-0m-jp177",
+              "jemmy-galaxis-joran-galatama-fuji-8-17lb-1-80m-jp176",
+              "bns-joran-blackpearl-teleskopik-jp052",
+              "gt-fisher-pink-clouds-series-popping-rod-jp140"
+            ],
             "asset": "category-rods.png"
           }
         },
