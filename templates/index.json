@@ -397,11 +397,14 @@
             "title": "Umpan",
             "collection": "fishing-bait",
             "featured_products": [
-              "lurekiller-kail-umpan-pancing-bercahaya-jigbait-gurita-double-hook-sabiki-kotrekan-ku005",
-              "lurekiller-kail-umpan-pancing-bercahaya-gurita-5-hook-sabiki-kotrekan-ku004",
+              "jemmy-minnow-trolling-mn234",
+              "jemmy-lure-minnow-lm160",
+              "jemmy-metal-jig-new-design-3d-printing-gid-60g-hook-super-kuat-mj103",
+              "jemmy-lure-minnow-lm159",
               "lure-popper-42g-mata-3d-terdapat-rattle-umpan-popper-killer-bns-lp222",
               "lure-popper-31g-95mm-umpan-popping-killer-mata-3d-bns-lp221",
-              "minnow-9cm-8-3g-mn042"
+              "umpan-pancing-lure-popper-8cm-12g-bionic-dxp002-lp003",
+              "softlure-ajing-ultralight-casting-3-5cm-0-3g-softlure-ajing-killer-10pcs-pack-weihai-jianxin"
             ],
             "asset": "category-bait.png"
           }
@@ -411,7 +414,16 @@
           "settings": {
             "title": "Aksesori",
             "collection": "fishing-accesories",
-            "featured_products": [],
+            "featured_products": [
+              "jemmy-topi-mancing-biru-tm004",
+              "topi-baseball-jemmy-cream-orange-tm003",
+              "topi-jemmy-baseball-warna-putih-dan-biru-tm002",
+              "topi-jemmy-orange-dan-blue-top-hat-tm001",
+              "lushazer-tali-sabuk-pengikat-joran-praktis-menempel-kuat-lmrn-sj001",
+              "tang-split-pancing-ring-baja-multifungsi-tp191",
+              "tang-lipgrip-ikan-stainless-steel-grip-plier-penjepit-bibir-ikan-lmrn-tp005",
+              "proberos-tang-split-multifungsi-bahan-stainless-steel-tp002"
+            ],
             "asset": "category-accessories.png"
           }
         },
@@ -420,7 +432,16 @@
           "settings": {
             "title": "Senar pancing",
             "collection": "fishing-line",
-            "featured_products": [],
+            "featured_products": [
+              "jemmy-zeus-senar-pe-x12-150m-300m-kualitas-japan-sp021",
+              "jemmy-neptune-senar-pe-x9-150m-300m-kualitas-japan-sp020",
+              "jemmy-shockleader-flurocarbon-50m-sp022",
+              "senar-pancing-nilon-monofilamen-500m-kuat-lembut-tenggelam-tahan-gesekan",
+              "senar-pancing-nilon-monofilamen-150m-lembut-kuat-tahan-gesekan",
+              "senar-nilon-monofilamen-power-100m-kuat-lembut-mudah-tenggelam-sp018",
+              "senar-pe-x8-1-fluorecens-green-ultra-smooth-150m-surface-coating",
+              "senar-pancing-nilon-150m-fluoresens-monofilamen-kuat-tahan-lama"
+            ],
             "asset": "category-line.png"
           }
         },
@@ -429,7 +450,16 @@
           "settings": {
             "title": "Kail",
             "collection": "hook",
-            "featured_products": [],
+            "featured_products": [
+              "treble-hook-jemmy-6xstrong-kup029",
+              "10pcs-kail-pancing-high-carbon-steel-metalic-blue-kuat-tajam-kup023",
+              "proberos-10pcs-kail-pancing-besar-quadruple-4x-kekuatan-4-5-0-kail-pancing-bahan-carbon-steel-warna-terang-kup158",
+              "proberos-20pcs-kotak-kail-pancing-2-4-6-8-10-12-14-kail-pancing-treble-bahan-carbon-steel-untuk-memancing-di-laut-kup137",
+              "proberos-5-10-pcs-kail-pancing-sj43-bahan-stainless-steel-tahan-karat-plat-besi-kup172-kup173",
+              "50pcs-kail-xy-587-high-carbon-steel-fishing-hook-double-hook-soft-frog-hook-kup169",
+              "jig-head-warna-random-1-75g-3-5g-5g-isi-10pcs-15pcs-20pcs-kup018",
+              "shrimp-walker-hook-mata-kail-umpan-udang-hidup-5pcs-luminous-kup028"
+            ],
             "asset": "category-hook.png"
           }
         },
