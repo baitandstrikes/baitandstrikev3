@@ -72,16 +72,50 @@
               <strong>{{ block.settings.title | escape }}</strong><span>Jelajahi koleksi</span>
             </a>
             <div class="catalog-group__products">
-              {% for product in category_products limit: 8 %}
+              {% assign priority_handles = '' | split: ',' %}
+              {% if category_collection.handle == 'fishing-bait' %}
+                {% assign priority_handles = 'jemmy-minnow-trolling-mn234,jemmy-lure-minnow-lm160,jemmy-metal-jig-new-design-3d-printing-gid-60g-hook-super-kuat-mj103,jemmy-lure-minnow-lm159' | split: ',' %}
+              {% elsif category_collection.handle == 'hook' %}
+                {% assign priority_handles = 'treble-hook-jemmy-6xstrong-kup029,10pcs-kail-pancing-high-carbon-steel-metalic-blue-kuat-tajam-kup023' | split: ',' %}
+              {% endif %}
+              {% assign rendered_handles = '|' %}
+              {% assign card_count = 0 %}
+              {% assign catalog_priority = true %}
+              {% for handle in priority_handles %}
+                {% assign product = all_products[handle] %}
+                {% if product != blank %}
                 {% capture listing_card_attributes %}{% render 'listing-card-attributes', product: product, base_class: 'product-card' %}{% endcapture %}
                 {% assign catalog_title = product.title | downcase %}
                 {% assign catalog_vendor = product.vendor | downcase %}
-                <a {{ listing_card_attributes }} href="{{ product.url }}"{% if catalog_title contains 'jemmy' or catalog_vendor contains 'jemmy' %} data-catalog-jemmy{% endif %}>
+                <a {{ listing_card_attributes }} href="{{ product.url }}"{% if catalog_title contains 'jemmy' or catalog_vendor contains 'jemmy' or catalog_priority %} data-catalog-jemmy{% endif %}>
                   <span>{% if product.featured_image %}{{ product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 120, 160', sizes: '72px', alt: product.title }}{% endif %}</span>
                   <strong>{{ product.title | escape }}</strong>
                   {% render 'price', product: product %}
                 </a>
-              {% else %}<a href="{{ routes.all_products_collection_url }}"><strong>Lihat seluruh produk</strong></a>{% endfor %}
+
+                  {% assign rendered_handles = rendered_handles | append: product.handle | append: '|' %}
+                  {% assign card_count = card_count | plus: 1 %}
+                {% endif %}
+              {% endfor %}
+              {% assign catalog_priority = false %}
+              {% for product in category_products limit: 50 %}
+                {% if card_count >= 8 %}{% break %}{% endif %}
+                {% assign handle_token = '|' | append: product.handle | append: '|' %}
+                {% unless rendered_handles contains handle_token %}
+                {% capture listing_card_attributes %}{% render 'listing-card-attributes', product: product, base_class: 'product-card' %}{% endcapture %}
+                {% assign catalog_title = product.title | downcase %}
+                {% assign catalog_vendor = product.vendor | downcase %}
+                <a {{ listing_card_attributes }} href="{{ product.url }}"{% if catalog_title contains 'jemmy' or catalog_vendor contains 'jemmy' or catalog_priority %} data-catalog-jemmy{% endif %}>
+                  <span>{% if product.featured_image %}{{ product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 120, 160', sizes: '72px', alt: product.title }}{% endif %}</span>
+                  <strong>{{ product.title | escape }}</strong>
+                  {% render 'price', product: product %}
+                </a>
+
+                  {% assign rendered_handles = rendered_handles | append: product.handle | append: '|' %}
+                  {% assign card_count = card_count | plus: 1 %}
+                {% endunless %}
+              {% endfor %}
+              {% if card_count == 0 %}<a href="{{ routes.all_products_collection_url }}"><strong>Lihat seluruh produk</strong></a>{% endif %}
             </div>
           </div>
         </article>
