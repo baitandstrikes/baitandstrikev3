@@ -456,14 +456,14 @@
             "title": "Joran",
             "collection": "fishing-rods-joran",
             "featured_products": [
-              "jemmy-joran-arjuna-jp175",
-              "jemmy-joran-casting-nakya-ultralight-jp153",
-              "jemmy-joran-nakya-ultralight-jp151",
+              "jemmy-venom-limited-edition-joran-pancing-ultralight-1-8m-2-6-lb-jp001",
               "jemmy-joran-solver-jp046",
-              "jemmy-bima-shore-jig-full-fuji-3-0m-jp177",
               "jemmy-galaxis-joran-galatama-fuji-8-17lb-1-80m-jp176",
+              "jemmy-bima-shore-jig-full-fuji-3-0m-jp177",
+              "lemoren-joran-ultra-light-moying-jp014",
+              "lemoren-joran-ghosthunter-ul-moying-jp038",
               "bns-joran-blackpearl-teleskopik-jp052",
-              "gt-fisher-pink-clouds-series-popping-rod-jp140"
+              "han-ding-joran-magic-combo-jp062"
             ],
             "asset": "category-rods.png"
           }
@@ -492,14 +492,14 @@
             "title": "Umpan",
             "collection": "fishing-bait",
             "featured_products": [
+              "metal-jig-3d-printing-gid-20g-40g-hook-super-strong-mj101",
+              "jemmy-minnow-laser-skin-11cm-13g-mn231",
               "jemmy-minnow-trolling-mn234",
-              "jemmy-lure-minnow-lm160",
-              "jemmy-metal-jig-new-design-3d-printing-gid-60g-hook-super-kuat-mj103",
-              "jemmy-lure-minnow-lm159",
-              "lure-popper-42g-mata-3d-terdapat-rattle-umpan-popper-killer-bns-lp222",
-              "lure-popper-31g-95mm-umpan-popping-killer-mata-3d-bns-lp221",
-              "umpan-pancing-lure-popper-8cm-12g-bionic-dxp002-lp003",
-              "softlure-ajing-ultralight-casting-3-5cm-0-3g-softlure-ajing-killer-10pcs-pack-weihai-jianxin"
+              "jemmy-lure-egi-glow-in-the-dark-le236",
+              "softlure-ajing-ultralight-casting-3-5cm-0-3g-softlure-ajing-killer-10pcs-pack-weihai-jianxin",
+              "10pcs-umpan-softlure-1-7g-2-7g-panjang-6cm-8cm-soflure-killer-bahan-silicon-lembut-sl06",
+              "hengjia-minnow-crank-tiger-ul-6cm-5-5g-mn197",
+              "proberos-umpan-pancing-soft-bait-bentuk-udang-bahan-silikon-lembut-dengan-kail-ukuran-6-9-13g-le125"
             ],
             "asset": "category-bait.png"
           }
@@ -509,7 +509,16 @@
           "settings": {
             "title": "Aksesori",
             "collection": "fishing-accesories",
-            "featured_products": [],
+            "featured_products": [
+              "fish-grip-capitan-ikan-fg001",
+              "proberos-box-lure-buka-2-sisi-ukuran-kecil-sampai-besar-box-penyimpanan-minnow-bl003",
+              "box-travel-rod-travel-rod",
+              "kotak-penyimpanan-umpan-pancing-portable-multifungsi-bahan-abs-anti-air-kail-lure-tackle-box-pancing-bp172",
+              "kacamata-hitam-polarized-hd-anti-silau-uv400-kc001",
+              "proberos-zqbz-100pcs-pack-pin-pancing-bahan-stainless-steel-super-kuat-warna-silver-kup162",
+              "50-pcs-kili-kili-rolling-swivel-snap-connector-bahan-stainless-steel-fishing-gear-kup166",
+              "proberos-split-ring-stainless-100pcs-pack-dac001-double-layer-ring-umpan-pancing-sr116"
+            ],
             "asset": "category-accessories.png"
           }
         },
