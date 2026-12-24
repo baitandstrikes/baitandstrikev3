@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "commerce": {
@@ -279,12 +270,112 @@
             "category": "Aksesori",
             "category_pick": true
           }
+        },
+        "promo_mobile_ecooda": {
+          "type": "promo",
+          "settings": {
+            "image": "",
+            "asset": "",
+            "image_url": "",
+            "eyebrow": "",
+            "mobile_image": "shopify://shop_images/ECOODA_3737131d-658f-4934-bd11-c0ec9d19c8ab.png",
+            "mobile_eyebrow": "",
+            "mobile_description": "",
+            "mobile_title": "",
+            "mobile_button_label": "",
+            "mobile_link": "",
+            "mobile_only": true,
+            "title": "Promo ECOODA: diskon akhir tahun, tambahan diskon, dan gratis ongkir",
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "promo_mobile_proberos": {
+          "type": "promo",
+          "settings": {
+            "image": "",
+            "asset": "",
+            "image_url": "",
+            "eyebrow": "",
+            "mobile_image": "shopify://shop_images/PROBEROS.png",
+            "mobile_eyebrow": "",
+            "mobile_description": "",
+            "mobile_title": "",
+            "mobile_button_label": "",
+            "mobile_link": "",
+            "mobile_only": true,
+            "title": "Promo PROBEROS: Year End Sale, diskon hingga 54 persen dan gratis ongkir",
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "promo_mobile_lemoren": {
+          "type": "promo",
+          "settings": {
+            "image": "",
+            "asset": "",
+            "image_url": "",
+            "eyebrow": "",
+            "mobile_image": "shopify://shop_images/LEMOREN.png",
+            "mobile_eyebrow": "",
+            "mobile_description": "",
+            "mobile_title": "",
+            "mobile_button_label": "",
+            "mobile_link": "",
+            "mobile_only": true,
+            "title": "Promo perlengkapan pancing: voucher tambahan, diskon, dan gratis ongkir",
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "promo_mobile_jemmy": {
+          "type": "promo",
+          "settings": {
+            "image": "",
+            "asset": "",
+            "image_url": "",
+            "eyebrow": "",
+            "mobile_image": "shopify://shop_images/JEMMY.png",
+            "mobile_eyebrow": "",
+            "mobile_description": "",
+            "mobile_title": "",
+            "mobile_button_label": "",
+            "mobile_link": "",
+            "mobile_only": true,
+            "title": "Promo JEMMY: diskon hingga 50 persen, voucher dan gratis ongkir",
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "promo_mobile_bns": {
+          "type": "promo",
+          "settings": {
+            "image": "",
+            "asset": "",
+            "image_url": "",
+            "eyebrow": "",
+            "mobile_image": "shopify://shop_images/BNS.png",
+            "mobile_eyebrow": "",
+            "mobile_description": "",
+            "mobile_title": "",
+            "mobile_button_label": "",
+            "mobile_link": "",
+            "mobile_only": true,
+            "title": "Promo BAITANDSTRIKE: diskon hingga 37 persen, voucher dan gratis ongkir",
+            "button_label": "",
+            "link": ""
+          }
         }
       },
       "block_order": [
         "promo_3",
         "promo_1",
         "promo_2",
+        "promo_mobile_ecooda",
+        "promo_mobile_proberos",
+        "promo_mobile_lemoren",
+        "promo_mobile_jemmy",
+        "promo_mobile_bns",
         "best_0_0",
         "best_0_1",
         "best_0_2",
