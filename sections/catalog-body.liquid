@@ -73,7 +73,7 @@
             </a>
             <div class="catalog-group__products">
               {% assign priority_handles = '' | split: ',' %}
-              {% if category_collection.handle == 'fishing-bait' %}
+              {% if category_collection.handle == 'fishing-bait' and block.settings.featured_products == blank %}
                 {% assign priority_handles = 'jemmy-minnow-trolling-mn234,jemmy-lure-minnow-lm160,jemmy-metal-jig-new-design-3d-printing-gid-60g-hook-super-kuat-mj103,jemmy-lure-minnow-lm159' | split: ',' %}
               {% elsif category_collection.handle == 'hook' %}
                 {% assign priority_handles = '10pcs-kail-pancing-high-carbon-steel-metalic-blue-kuat-tajam-kup023,10pcs-kail-pancing-dasaran-konceran-circle-hook-octopus-high-carbon-steel-kup025,10pcs-kail-pancing-high-carbon-steel-kuat-tajam-kup021,10pcs-kail-pancing-1030r-bahan-high-carbon-steel-kuat-tajam-kup022,treble-hook-jemmy-6xstrong-kup029' | split: ',' %}
