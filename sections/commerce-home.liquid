@@ -41,6 +41,7 @@
         </div>
         <button class="commerce-arrow commerce-arrow--prev" data-slide-prev aria-label="Sebelumnya">‹</button><button class="commerce-arrow commerce-arrow--next" data-slide-next aria-label="Berikutnya">›</button>
         <div class="commerce-dots">{% assign promo_index = 0 %}{% for block in section.blocks %}{% if block.type == 'promo' %}<button class="slide-dot{% if promo_index == 0 %} is-active{% endif %}" data-slide-to="{{ promo_index }}"{% if block.settings.mobile_only %} data-mobile-only{% endif %} aria-label="Slide {{ promo_index | plus: 1 }}"{% if promo_index == 0 %} aria-current="true"{% endif %}></button>{% assign promo_index = promo_index | plus: 1 %}{% endif %}{% endfor %}</div>
+        <button class="commerce-promo__pause" data-slide-pause data-pause="Jeda banner" data-play="Putar banner" aria-label="Jeda banner"><span data-pause-icon aria-hidden="true">Ⅱ</span><span data-play-icon hidden aria-hidden="true">▶</span></button>
       </div>
       <div class="commerce-highlight" data-carousel>
         <div class="commerce-heading"><div><span>{% if best_skus.size > 0 %}PRODUK POPULER PER KATEGORI{% else %}PRODUK PILIHAN BNS{% endif %}</span><h2>{{ section.settings.heading | escape }}</h2></div><div><button data-carousel-prev aria-label="Produk sebelumnya">‹</button><button data-carousel-next aria-label="Produk berikutnya">›</button></div></div>
@@ -108,6 +109,8 @@ body.page-index .site-header.is-transparent,body.page-index .site-header.is-tran
   body.page-index.catalog-refresh .commerce-products{flex:0 0 auto;min-height:auto}
 }
 @media(min-width:750px){.commerce-promo__slide[data-mobile-only],.commerce-dots [data-mobile-only]{display:none!important}}
+.commerce-promo__pause{position:absolute;right:10px;bottom:10px;z-index:3;display:grid;width:36px;height:36px;place-items:center;border:0;border-radius:50%;background:#ffffffdf;color:#123f5f;font-size:17px}.commerce-promo__pause:focus-visible{outline:2px solid #fcdd16;outline-offset:2px}
+@media(max-width:749px){.commerce-promo__slide[data-mobile-only]{height:auto;min-height:0!important;aspect-ratio:16/9;background:#0d1b29}.commerce-promo__slide[data-mobile-only]>picture img{object-fit:contain;background:#0d1b29}.commerce-promo__slide[data-mobile-only]:after,.commerce-promo__slide[data-mobile-only] .commerce-promo__copy{display:none}}
 {% endstylesheet %}
 {% schema %}
 {
@@ -119,7 +122,7 @@ body.page-index .site-header.is-transparent,body.page-index .site-header.is-tran
     {"type":"text","id":"heading","label":"Judul produk","default":"Produk Unggulan"},
     {"type":"range","id":"limit","label":"Jumlah produk","min":4,"max":12,"step":1,"default":4}
   ],
-  "max_blocks": 27,
+  "max_blocks": 32,
   "blocks": [
     {
       "type": "best_sku",
